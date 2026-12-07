@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azarakhsh Studio</title>
+  <link rel="icon" type="image/jpeg" href="m2Lg2.jpg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      color: #eef4ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .stars {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 10% 20%, white, transparent),
+        radial-gradient(1px 1px at 30% 70%, #aaccff, transparent),
+        radial-gradient(2px 2px at 60% 40%, white, transparent),
+        radial-gradient(1px 1px at 80% 15%, #88ccff, transparent),
+        radial-gradient(1.5px 1.5px at 90% 80%, white, transparent);
+      animation: twinkle 8s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { 0% { opacity: 0.6; } 100% { opacity: 1; } }
+    header {
+      text-align: center; padding: 60px 20px 40px; position: relative; z-index: 2;
+    }
+    h1 {
+      font-size: 3.2rem; background: linear-gradient(90deg, #7dd3fc, #a78bfa, #c084fc);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 16px; text-shadow: 0 0 30px rgba(125, 211, 252, 0.4);
+    }
+    .welcome {
+      max-width: 800px; margin: 0 auto; font-size: 1.15rem; line-height: 1.7; color: #cbd5e1;
+    }
+    .cards-container {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;
+      padding: 40px 20px 80px; position: relative; z-index: 2; max-width: 1400px; margin: 0 auto;
+    }
+    .card {
+      width: 380px; height: 480px; border-radius: 28px; overflow: hidden;
+      position: relative; cursor: pointer; text-decoration: none; color: inherit;
+      background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(125, 211, 252, 0.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 40px rgba(56, 189, 248, 0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: float 6s ease-in-out infinite;
+    }
+    .card:nth-child(2) { animation-delay: -2s; }
+    .card:nth-child(3) { animation-delay: -4s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(0.8deg); }
+    }
+    .card:hover {
+      transform: translateY(-12px) scale(1.03);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.7), 0 0 60px rgba(125, 211, 252, 0.4);
+    }
+    .card img {
+      width: 100%; height: 280px; object-fit: cover; display: block;
+    }
+    .card-content {
+      padding: 24px; text-align: center;
+    }
+    .card h2 {
+      font-size: 1.6rem; margin-bottom: 10px; color: #f8fafc;
+    }
+    .card p {
+      font-size: 0.98rem; color: #94a3b8; line-height: 1.5;
+    }
+    .fullscreen-btn {
+      position: fixed; top: 20px; right: 20px; z-index: 1000;
+      background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+      color: white; border: 1px solid #7dd3fc; border-radius: 50%;
+      width: 56px; height: 56px; font-size: 22px; cursor: pointer;
+      box-shadow: 0 0 20px rgba(125, 211, 252, 0.5);
+    }
+    .exit-fs {
+      display: none; position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+      background: rgba(15, 23, 42, 0.85); color: #7dd3fc; border: 2px solid #7dd3fc;
+      border-radius: 50%; width: 58px; height: 58px; font-size: 24px; cursor: pointer;
+      box-shadow: 0 0 25px rgba(125, 211, 252, 0.6);
+    }
+    footer {
+      text-align: center; padding: 30px 20px; color: #64748b; font-size: 0.95rem;
+      position: relative; z-index: 2; border-top: 1px solid rgba(125, 211, 252, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <button class="fullscreen-btn" id="fsBtn" title="Fullscreen">⛶</button>
+  <button class="exit-fs" id="exitFs">✕</button>
+
+  <header>
+    <h1>Azarakhsh Studio</h1>
+    <p class="welcome">
+      Welcome to Azarakhsh Studio! This site and its products are designed, coded, and published by Aria Delshad. So far, three products have been placed in this studio.
+    </p>
+  </header>
+
+  <div class="cards-container">
+    <a class="card" href="https://arriiyadelshad8-droid.github.io/AzarakhshBooksite/" target="_blank">
+      <img src="DYKez.jpg" alt="Saturn and Titan">
+      <div class="card-content">
+        <h2>Azarakhsh Book</h2>
+        <p>A sci-fi story about a drone mission to Titan, the mysterious moon of Saturn.</p>
+      </div>
+    </a>
+
+    <a class="card" href="https://arriiyadelshad8-droid.github.io/AzarakhshRadarai/" target="_blank">
+      <img src="YVdMz.jpg" alt="Radar receiving signal from Saturn">
+      <div class="card-content">
+        <h2>Azarakhsh Radar</h2>
+        <p>An intelligent explorer that answers questions about the Azarakhsh Book site.</p>
+      </div>
+    </a>
+
+    <a class="card" href="https://arriiyadelshad8-droid.github.io/AF/" target="_blank">
+      <img src="AxRBB.jpg" alt="AF transparent bubble">
+      <div class="card-content">
+        <h2>Generative AI AF</h2>
+        <p>Generative AI for image generation and response AF</p>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    (Owner, Coder, and Designer of the site: Aria Delshad)
+  </footer>
+
+  <script>
+    const fsBtn = document.getElementById('fsBtn');
+    const exitFs = document.getElementById('exitFs');
+
+    fsBtn.addEventListener('click', () => {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen();
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    });
+
+    exitFs.addEventListener('click', () => {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    });
+
+    function onFsChange() {
+      const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+      exitFs.style.display = isFs ? 'flex' : 'none';
+      exitFs.style.alignItems = 'center';
+      exitFs.style.justifyContent = 'center';
+    }
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+  </script>
+</body>
+</html>
