@@ -157,5 +157,300 @@
     document.addEventListener('fullscreenchange', onFsChange);
     document.addEventListener('webkitfullscreenchange', onFsChange);
   </script>
+
+  
+<!-- AZARAKH STUDIO COSMIC MUSIC PLAYER -->
+
+<style>
+#azPlayer {
+  position:fixed;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:999999;
+  font-family:Arial,sans-serif;
+  direction:ltr;
+}
+
+#azNotice {
+  width:340px;
+  max-width:calc(100vw - 32px);
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px;
+  color:#fff;
+  background:linear-gradient(120deg,
+    rgba(5,20,48,.97),
+    rgba(10,48,100,.94));
+  border:1px solid rgba(73,164,255,.65);
+  border-radius:15px;
+  box-shadow:0 0 22px #087cff55,
+             inset 0 0 18px #167dff18;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .8s,transform .8s,visibility .8s;
+}
+
+#azNotice.show {
+  opacity:1;
+  visibility:visible;
+}
+
+#azNotice.hide {
+  opacity:0;
+  transform:translateY(-15px) scale(.96);
+  visibility:hidden;
+  pointer-events:none;
+}
+
+#azCover {
+  width:65px;
+  height:65px;
+  flex-shrink:0;
+  border-radius:10px;
+  object-fit:cover;
+  background:#102e58;
+  border:1px solid #55b4ff88;
+  box-shadow:0 0 13px #168cff55;
+}
+
+#azDetails {
+  flex:1;
+  min-width:0;
+}
+
+#azSong {
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:6px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+#azArtist {
+  font-size:11px;
+  color:#a9d6ff;
+  margin-bottom:7px;
+}
+
+#azPlaying {
+  font-size:10px;
+  color:#66c5ff;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.azEqualizer {
+  display:flex;
+  align-items:center;
+  gap:2px;
+  height:13px;
+}
+
+.azEqualizer i {
+  display:block;
+  width:2px;
+  height:5px;
+  border-radius:4px;
+  background:#56c5ff;
+  animation:azBars .65s infinite alternate;
+}
+
+.azEqualizer i:nth-child(2) {animation-delay:.2s}
+.azEqualizer i:nth-child(3) {animation-delay:.4s}
+.azEqualizer i:nth-child(4) {animation-delay:.1s}
+
+@keyframes azBars {
+  to {height:13px}
+}
+
+.azAction {
+  border:0;
+  background:transparent;
+  color:#c7e5ff;
+  font-size:20px;
+  cursor:pointer;
+  padding:5px;
+}
+
+.azAction:hover {color:white}
+
+#azOrb {
+  display:none;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid #6ccaff;
+  color:white;
+  background:radial-gradient(circle at 35% 30%,
+    #d7f4ff,#399fff 40%,#08275e 85%);
+  box-shadow:0 0 12px #249bff,
+             0 0 28px #087cff99;
+  cursor:pointer;
+  font-size:17px;
+  transition:transform .2s,box-shadow .3s;
+}
+
+#azOrb:hover {
+  transform:scale(1.1);
+  box-shadow:0 0 18px #4bbaff,
+             0 0 38px #087cff;
+}
+
+#azOrb.show {display:block}
+</style>
+
+<div id="azPlayer">
+
+  <div id="azNotice">
+    <img id="azCover" alt="Song artwork">
+
+    <div id="azDetails">
+      <div id="azSong">Cosmic Dreams</div>
+      <div id="azArtist">Aria Delshad</div>
+      <div id="azPlaying">
+        <span class="azEqualizer">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        NOW PLAYING
+      </div>
+    </div>
+
+    <button class="azAction" id="azToggle"
+      aria-label="Pause">Ⅱ</button>
+
+    <button class="azAction" id="azDismiss"
+      aria-label="Dismiss">×</button>
+  </div>
+
+  <button id="azOrb" aria-label="Play or pause">Ⅱ</button>
+</div>
+
+<audio id="azAudio" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.7/jsmediatags.min.js"></script>
+
+<script>
+(() => {
+  const audio = document.getElementById("azAudio");
+  const notice = document.getElementById("azNotice");
+  const cover = document.getElementById("azCover");
+  const toggle = document.getElementById("azToggle");
+  const dismiss = document.getElementById("azDismiss");
+  const orb = document.getElementById("azOrb");
+
+  let dismissed = false;
+  let fadeInterval;
+
+  // Read artwork embedded in MP3 metadata
+  if (window.jsmediatags) {
+    window.jsmediatags.read("music.mp3", {
+      onSuccess: function(result) {
+        const picture = result.tags.picture;
+        if (picture) {
+          const bytes = new Uint8Array(picture.data);
+          const blob = new Blob([bytes], {
+            type: picture.format
+          });
+          cover.src = URL.createObjectURL(blob);
+        }
+
+        if (result.tags.title) {
+          document.getElementById("azSong").textContent =
+            result.tags.title;
+        }
+      },
+      onError: function(error) {
+        console.log("Artwork metadata unavailable:", error);
+      }
+    });
+  }
+
+  function updateButtons() {
+    const playing = !audio.paused;
+    toggle.textContent = playing ? "Ⅱ" : "▶";
+    orb.textContent = playing ? "Ⅱ" : "▶";
+    toggle.setAttribute("aria-label",
+      playing ? "Pause music" : "Play music");
+  }
+
+  function fadeIn() {
+    clearInterval(fadeInterval);
+    audio.volume = 0;
+
+    const promise = audio.play();
+
+    if (promise) {
+      promise.then(() => {
+        let volume = 0;
+        fadeInterval = setInterval(() => {
+          volume = Math.min(volume + 0.02, 0.35);
+          audio.volume = volume;
+          if (volume >= 0.35) clearInterval(fadeInterval);
+        }, 120);
+        updateButtons();
+      }).catch(() => {
+        updateButtons();
+        document.getElementById("azPlaying").textContent =
+          "CLICK PLAY TO START";
+      });
+    }
+  }
+
+  function pauseMusic() {
+    clearInterval(fadeInterval);
+    audio.pause();
+    updateButtons();
+  }
+
+  async function toggleMusic() {
+    if (audio.paused) {
+      fadeIn();
+    } else {
+      pauseMusic();
+    }
+  }
+
+  toggle.addEventListener("click", toggleMusic);
+  orb.addEventListener("click", toggleMusic);
+
+  function minimize() {
+    if (dismissed) return;
+    notice.classList.add("hide");
+    setTimeout(() => {
+      notice.style.display = "none";
+      orb.classList.add("show");
+    }, 850);
+  }
+
+  dismiss.addEventListener("click", minimize);
+
+  // Show notification
+  requestAnimationFrame(() => {
+    notice.classList.add("show");
+  });
+
+  // Try autoplay; browsers may require a visitor click.
+  fadeIn();
+
+  // Minimize after 5 seconds
+  setTimeout(minimize, 5000);
+
+  audio.addEventListener("play", updateButtons);
+  audio.addEventListener("pause", updateButtons);
+  audio.addEventListener("ended", updateButtons);
+})();
+</script>
+
+
+  
 </body>
 </html>
