@@ -270,13 +270,17 @@
   to {height:13px}
 }
 
-  #musicOrb {
+#azPlayer:has(#azOrb.show) {
     position: fixed !important;
-    top: 20px !important;
-    left: 20px !important;
+    top: 15px !important;
+    left: 15px !important;
     right: auto !important;
     bottom: auto !important;
-    z-index: 99999 !important;
+    transform: none !important;
+}
+
+#azOrb {
+    margin: 0 !important;
 }
 
 .azAction {
