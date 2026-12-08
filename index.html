@@ -313,6 +313,19 @@
 }
 
 #azOrb.show {display:block}
+
+  /* Force music orb to the top-left corner */
+#musicOrb {
+    position: fixed !important;
+    top: 15px !important;
+    left: 15px !important;
+    right: unset !important;
+    bottom: unset !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 999999 !important;
+  }
+  
 </style>
 
 <div id="azPlayer">
