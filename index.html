@@ -627,6 +627,49 @@ cover.alt = "AZARAKH STUDIO Music Cover";
 </script>
 
 
+  <style>
+#about-me-btn {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+  color: #fff;
+  border: 1px solid #7dd3fc;
+  border-radius: 14px;
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 0 18px rgba(125, 211, 252, 0.45);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  font-family: system-ui, sans-serif;
+}
+#about-me-btn:hover {
+  box-shadow: 0 0 28px rgba(125, 211, 252, 0.7);
+}
+</style>
+
+<a id="about-me-btn" href="AboutMe.html">About Me</a>
+
+<script>
+(function() {
+  const btn = document.getElementById('about-me-btn');
+  let lastScroll = 0;
+  window.addEventListener('scroll', function() {
+    const current = window.pageYOffset || document.documentElement.scrollTop;
+    if (current > lastScroll && current > 80) {
+      btn.style.opacity = '0';
+      btn.style.pointerEvents = 'none';
+    } else {
+      btn.style.opacity = '1';
+      btn.style.pointerEvents = 'auto';
+    }
+    lastScroll = current <= 0 ? 0 : current;
+  });
+})();
+</script>
   
 </body>
 </html>
