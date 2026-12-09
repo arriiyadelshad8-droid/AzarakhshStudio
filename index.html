@@ -625,7 +625,7 @@ cover.alt = "AZARAKH STUDIO Music Cover";
     notice.style.opacity = String(opacity);
   }
 
-  // Keep the card centered during the first 40 seconds.
+  // Keep the card centered during the first 10 seconds.
   player.classList.remove("azDocked");
   player.classList.add("azFinalCentered");
   showOriginalCard();
@@ -639,8 +639,8 @@ cover.alt = "AZARAKH STUDIO Music Cover";
     }
   }, 15000);
 
-  // Dock after 40 seconds.
-  const dockTimer = setTimeout(dockCard, 40000);
+  // Dock after 10 seconds.
+  const dockTimer = setTimeout(dockCard, 10000);
 
   // Clicking X docks the original card instead of hiding it.
   dismiss.addEventListener("click", (event) => {
@@ -724,8 +724,8 @@ cover.alt = "AZARAKH STUDIO Music Cover";
     if (!docked) showCard();
   }, 16000);
 
-  // Move to the corner after 40 seconds.
-  setTimeout(dockCard, 40000);
+  // Move to the corner after 10 seconds.
+  setTimeout(dockCard, 10000);
 
   // Prevent the original dismiss handler from hiding the card.
   dismiss.addEventListener("click", (event) => {
