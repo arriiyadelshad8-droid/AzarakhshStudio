@@ -741,6 +741,24 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
+<style>
+#azOrb {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const orb = document.getElementById("azOrb");
+  if (orb) {
+    orb.style.display = "none";
+    orb.style.pointerEvents = "none";
+    orb.remove(); // کاملاً حذفش کن
+  }
+});
+</script>
   
 </body>
 </html>
