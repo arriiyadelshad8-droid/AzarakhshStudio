@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me | Azarakhsh Studio</title>
+  <link rel="icon" type="image/jpeg" href="m2Lg2.jpg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      color: #eef4ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.7;
+    }
+    .stars {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 10% 20%, white, transparent),
+        radial-gradient(1px 1px at 30% 70%, #aaccff, transparent),
+        radial-gradient(2px 2px at 60% 40%, white, transparent),
+        radial-gradient(1px 1px at 80% 15%, #88ccff, transparent);
+      animation: twinkle 8s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+
+    .profile-fixed {
+      position: fixed;
+      top: 24px;
+      right: 28px;
+      z-index: 100;
+      text-align: center;
+    }
+    .profile-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #7dd3fc;
+      box-shadow: 0 0 20px #7dd3fc, 0 0 40px rgba(125, 211, 252, 0.5);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    .profile-circle img { width: 100%; height: 100%; object-fit: cover; }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 15px #7dd3fc, 0 0 30px rgba(125, 211, 252, 0.4); }
+      50% { box-shadow: 0 0 25px #7dd3fc, 0 0 50px rgba(125, 211, 252, 0.7); }
+    }
+    .name-wave {
+      margin-top: 12px;
+      font-size: 24px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #7dd3fc, #a5f3fc, #7dd3fc);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: wave 4s linear infinite;
+    }
+    @keyframes wave {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .content {
+      max-width: 820px;
+      margin: 160px auto 80px;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .bio { font-size: 1.05rem; color: #dbeafe; }
+    .bio .highlight { font-size: 1.08em; color: #bae6fd; font-weight: 600; }
+
+    .fullscreen-btn {
+      position: fixed; top: 20px; left: 20px; z-index: 1000;
+      background: linear-gradient(135deg, #1e3a8a, #4f46e5);
+      color: white; border: 1px solid #7dd3fc; border-radius: 50%;
+      width: 56px; height: 56px; font-size: 22px; cursor: pointer;
+      box-shadow: 0 0 20px rgba(125, 211, 252, 0.5);
+    }
+    .exit-fs {
+      display: none; position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+      background: rgba(15, 23, 42, 0.85); color: #7dd3fc; border: 2px solid #7dd3fc;
+      border-radius: 50%; width: 58px; height: 58px; font-size: 24px; cursor: pointer;
+      box-shadow: 0 0 25px rgba(125, 211, 252, 0.6);
+      align-items: center; justify-content: center;
+    }
+
+    .feedback-section { text-align: center; margin-top: 80px; padding-bottom: 40px; }
+    .feedback-btn {
+      background: linear-gradient(135deg, #1e3a8a, #6366f1);
+      color: #fff; border: 1px solid #7dd3fc; border-radius: 16px;
+      padding: 16px 32px; font-size: 1.15rem; font-weight: bold; cursor: pointer;
+      box-shadow: 0 0 25px rgba(125, 211, 252, 0.45); transition: 0.3s;
+    }
+    .feedback-btn:hover { box-shadow: 0 0 40px rgba(125, 211, 252, 0.7); transform: translateY(-2px); }
+
+    .messengers { display: none; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 40px; }
+    .messengers.show { display: flex; }
+
+    .msg-card {
+      width: 220px; padding: 20px; border-radius: 20px; text-align: center;
+      animation: floatCard 5s ease-in-out infinite; border: 2px solid;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .msg-card:nth-child(2) { animation-delay: -1.5s; }
+    .msg-card:nth-child(3) { animation-delay: -3s; }
+    .msg-card:nth-child(4) { animation-delay: -4.5s; }
+    @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    .msg-card.eita { border-color: #f97316; box-shadow: 0 0 20px rgba(249, 115, 22, 0.4); background: rgba(30, 20, 10, 0.7); }
+    .msg-card.soroush { border-color: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); background: rgba(10, 20, 40, 0.7); }
+    .msg-card.bale { border-color: #22c55e; box-shadow: 0 0 20px rgba(34, 197, 94, 0.4); background: rgba(10, 30, 20, 0.7); }
+    .msg-card.rubika { border-color: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.4); background: rgba(30, 10, 40, 0.7); }
+
+    .msg-icon { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 12px; object-fit: cover; }
+    .msg-name { font-weight: bold; margin-bottom: 14px; font-size: 1.1rem; }
+    .chat-btn {
+      display: inline-block; padding: 10px 18px; border-radius: 12px;
+      color: #fff; text-decoration: none; font-weight: bold; font-size: 0.95rem;
+    }
+    .eita .chat-btn { background: #f97316; }
+    .soroush .chat-btn { background: #3b82f6; }
+    .bale .chat-btn { background: #22c55e; }
+    .rubika .chat-btn { background: #a855f7; }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <button class="fullscreen-btn" id="fsBtn" title="Fullscreen">⛶</button>
+  <button class="exit-fs" id="exitFs">✕</button>
+
+  <div class="profile-fixed">
+    <div class="profile-circle">
+      <img src="AboutMe-Photo.jpg" alt="Aria Delshad">
+    </div>
+    <div class="name-wave">Aria Delshad</div>
+  </div>
+
+  <div class="content">
+    <div class="bio">
+      <p>Hello! I’m Aria Delshad. As you probably know, I designed this studio myself, and all the ideas behind it came from me. Of course, I didn’t code everything from scratch alone. I used AI tools and GitHub to bring this studio and its products to life.</p>
+      <br>
+      <p>The AI tools I used include <span class="highlight">Grok</span> (the most useful and best tool I worked with), <span class="highlight">ChatGPT</span> (which gave me great guidance and ideas), and <span class="highlight">Gemini</span> (the entire Azarakhsh Radar was built with Gemini). The trailer inside the book was created with <span class="highlight">Canva.ai</span>. For editing and adding code, I used <span class="highlight">Visual Studio Code</span>.</p>
+      <br>
+      <p>The products you see in this studio are the ones I’ve built so far. My first site and product is the <span class="highlight">Azarakhsh Book</span> site. I worked on it for about a year — editing it over and over. I still have the very first version of the Azarakhsh Book site.</p>
+      <br>
+      <p>I named the studio <span class="highlight">Azarakhsh</span> because I’ve loved this name for the past three years. I named the third product <span class="highlight">A.F.</span> (Artificial Friend) so it wouldn’t feel too robotic. The brain of the AF site is connected to <span class="highlight">puter.com</span>.</p>
+      <br>
+      <p>This studio and its products are improving every single day. If you have any feedback, use the button below. I hope you fall in love with this studio!</p>
+    </div>
+
+    <div class="feedback-section">
+      <button class="feedback-btn" id="feedbackBtn">Send feedback and chat with the creator</button>
+
+      <div class="messengers" id="messengers">
+        <div class="msg-card eita">
+          <img class="msg-icon" src="icon-eita.jpg" alt="Eita">
+          <div class="msg-name">Eita</div>
+          <a class="chat-btn" href="https://eitaa.com/@Airya2014" target="_blank">Chat with creator</a>
+        </div>
+        <div class="msg-card soroush">
+          <img class="msg-icon" src="icon-soroush.jpg" alt="Soroush">
+          <div class="msg-name">Soroush</div>
+          <a class="chat-btn" href="https://splus.ir/@Ariya.Delshad" target="_blank">Chat with creator</a>
+        </div>
+        <div class="msg-card bale">
+          <img class="msg-icon" src="icon-bale.jpg" alt="Bale">
+          <div class="msg-name">Bale</div>
+          <a class="chat-btn" href="https://ble.ir/@AriaDelshad2014" target="_blank">Chat with creator</a>
+        </div>
+        <div class="msg-card rubika">
+          <img class="msg-icon" src="icon-rubika.jpg" alt="Rubika">
+          <div class="msg-name">Rubika</div>
+          <a class="chat-btn" href="https://rubika.ir/@AriyaD1392" target="_blank">Chat with creator</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fsBtn = document.getElementById('fsBtn');
+    const exitFs = document.getElementById('exitFs');
+    fsBtn.addEventListener('click', () => {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen();
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    });
+    exitFs.addEventListener('click', () => {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    });
+    function onFsChange() {
+      const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+      exitFs.style.display = isFs ? 'flex' : 'none';
+    }
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+
+    document.getElementById('feedbackBtn').addEventListener('click', function() {
+      document.getElementById('messengers').classList.toggle('show');
+    });
+  </script>
+</body>
+</html>
