@@ -479,8 +479,7 @@ cover.alt = "AZARAKH STUDIO Music Cover";
   fadeIn();
 
   // Minimize after 5 seconds
-  setTimeout(minimize, 15000);
-
+  
   audio.addEventListener("play", updateButtons);
   audio.addEventListener("pause", updateButtons);
   audio.addEventListener("ended", updateButtons);
@@ -488,255 +487,94 @@ cover.alt = "AZARAKH STUDIO Music Cover";
 </script>
 
 
+
 <style>
-/* Dock the original music card at the top-left */
-#azPlayer.azDocked {
-  position: fixed !important;
-  top: 15px !important;
-  left: 15px !important;
-  right: auto !important;
-  bottom: auto !important;
-  transform: none !important;
-  z-index: 999999 !important;
-  transition: left 1s ease, top 1s ease;
-}
+/* Azarakhsh Studio - Final Music Player Position */
 
-/* Keep the original card design */
-#azNotice {
-  transition: opacity 0.08s linear !important;
-}
-
-/* Never show the orb */
-#azOrb {
-  display: none !important;
-}
-</style>
-
-<script>
-(() => {
-  const player = document.getElementById("azPlayer");
-  const notice = document.getElementById("azNotice");
-  const orb = document.getElementById("azOrb");
-
-  if (!player || !notice || !orb) return;
-
-  let docked = false;
-
-  function keepOriginalCard() {
-    notice.classList.remove("hide");
-    notice.style.display = "flex";
-    orb.classList.remove("show");
-  }
-
-  // Prevent the old minimize function from replacing the card with the orb
-  
-
-  
-<script>
-(() => {
-  const player = document.getElementById("azPlayer");
-  const notice = document.getElementById("azNotice");
-  const dismiss = document.getElementById("azDismiss");
-
-  if (!player || !notice || !dismiss) return;
-
-  dismiss.addEventListener("click", () => {
-    player.classList.add("azDocked");
-
-    notice.classList.remove("hide");
-    notice.style.display = "flex";
-    notice.style.opacity = "1";
-  }, true);
-})();
-</script>
-
-
-  
-<style>
-/* Final music player behavior */
 #azPlayer {
-  transition: none !important;
+    position: fixed !important;
+    top: 18px !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateX(-50%) !important;
+    z-index: 999999 !important;
+
+    transition:
+        left 0.8s ease,
+        top 0.8s ease,
+        transform 0.8s ease !important;
 }
 
 #azPlayer.azFinalDocked {
-  position: fixed !important;
-  top: 15px !important;
-  left: 15px !important;
-  right: auto !important;
-  bottom: auto !important;
-  transform: none !important;
-  z-index: 999999 !important;
+    top: 15px !important;
+    left: 15px !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
 }
 
-#azPlayer.azFinalCentered {
-  position: fixed !important;
-  top: 18px !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: auto !important;
-  transform: translateX(-50%) !important;
-  z-index: 999999 !important;
-}
-
-#azNotice {
-  transition: opacity 0.08s linear !important;
-}
-
+/* Keep the original music card */
 #azOrb {
-  display: none !important;
+    display: none !important;
 }
 </style>
 
 <script>
 (() => {
-  const player = document.getElementById("azPlayer");
-  const notice = document.getElementById("azNotice");
-  const dismiss = document.getElementById("azDismiss");
-  const orb = document.getElementById("azOrb");
+    const player = document.getElementById("azPlayer");
+    const notice = document.getElementById("azNotice");
+    const dismiss = document.getElementById("azDismiss");
 
-  if (!player || !notice || !dismiss || !orb) return;
+    if (!player || !notice || !dismiss) return;
 
-  let docked = false;
+    let docked = false;
+    let lastY = window.scrollY;
+    let totalScroll = 0;
 
-  function showOriginalCard() {
-    notice.classList.remove("hide");
-    notice.classList.add("show");
-    notice.style.display = "flex";
-    notice.style.visibility = "visible";
-    orb.classList.remove("show");
-  }
+    function dockCard() {
+        if (docked) return;
 
-  function dockCard() {
-    docked = true;
+        docked = true;
+        lastY = window.scrollY;
 
-    player.classList.remove("azFinalCentered");
-    player.classList.add("azFinalDocked");
+        player.classList.add("azFinalDocked");
 
-    showOriginalCard();
-    updateScrollOpacity();
-  }
-
-  function updateScrollOpacity() {
-    if (!docked) return;
-
-    const scroll = Math.max(0, window.scrollY);
-    const opacity = Math.max(0, 1 - scroll / 250);
-
-    notice.style.opacity = String(opacity);
-  }
-
-  // Keep the card centered during the first 40 seconds.
-  player.classList.remove("azDocked");
-  player.classList.add("azFinalCentered");
-  showOriginalCard();
-
-  // Override the old 15-second docking behavior.
-  setTimeout(() => {
-    if (!docked) {
-      player.classList.remove("azDocked");
-      player.classList.add("azFinalCentered");
-      showOriginalCard();
+        notice.classList.remove("hide");
+        notice.classList.add("show");
+        notice.style.display = "flex";
+        notice.style.visibility = "visible";
+        notice.style.opacity = "1";
     }
-  }, 15000);
 
-  // Dock after 40 seconds.
-  const dockTimer = setTimeout(dockCard, 40000);
+    // Move to the top-left after 10 seconds
+    setTimeout(dockCard, 10000);
 
-  // Clicking X docks the original card instead of hiding it.
-  dismiss.addEventListener("click", (event) => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    clearTimeout(dockTimer);
-    dockCard();
-  }, true);
+    // Clicking X moves the original card to the corner
+    dismiss.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        dockCard();
+    }, true);
 
-  window.addEventListener("scroll", updateScrollOpacity, {
-    passive: true
-  });
-})();
-</script>
+    // Fade according to total scrolling distance,
+    // whether scrolling down or up.
+    window.addEventListener("scroll", () => {
+        if (!docked) return;
 
+        const currentY = window.scrollY;
+        totalScroll += Math.abs(currentY - lastY);
+        lastY = currentY;
 
-  
-<style>
-#azPlayer.azFinalDocked {
-  position: fixed !important;
-  top: 15px !important;
-  left: 15px !important;
-  right: auto !important;
-  bottom: auto !important;
-  transform: none !important;
-  z-index: 999999 !important;
-}
+        const opacity = Math.max(
+            0,
+            1 - totalScroll / 250
+        );
 
-#azPlayer.azFinalCentered {
-  position: fixed !important;
-  top: 18px !important;
-  left: 50% !important;
-  right: auto !important;
-  transform: translateX(-50%) !important;
-}
+        notice.style.opacity = String(opacity);
 
-#azNotice {
-  transition: opacity 0.08s linear !important;
-}
+    }, { passive: true });
 
-#azOrb {
-  display: none !important;
-}
-</style>
-
-<script>
-(() => {
-  const player = document.getElementById("azPlayer");
-  const notice = document.getElementById("azNotice");
-  const dismiss = document.getElementById("azDismiss");
-
-  if (!player || !notice || !dismiss) return;
-
-  let docked = false;
-
-  function showCard() {
-    notice.classList.remove("hide");
-    notice.classList.add("show");
-    notice.style.display = "flex";
-    notice.style.visibility = "visible";
-  }
-
-  function dockCard() {
-    docked = true;
-    player.classList.remove("azFinalCentered", "azDocked");
-    player.classList.add("azFinalDocked");
-    showCard();
-    updateOpacity();
-  }
-
-  function updateOpacity() {
-    if (!docked) return;
-    const opacity = Math.max(0, 1 - Math.max(0, window.scrollY) / 250);
-    notice.style.opacity = String(opacity);
-  }
-
-  // Restore the card after the original 15-second minimize.
-  player.classList.add("azFinalCentered");
-
-  setTimeout(() => {
-    if (!docked) showCard();
-  }, 16000);
-
-  // Move to the corner after 40 seconds.
-  setTimeout(dockCard, 40000);
-
-  // Prevent the original dismiss handler from hiding the card.
-  dismiss.addEventListener("click", (event) => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    dockCard();
-  }, true);
-
-  window.addEventListener("scroll", updateOpacity, {
-    passive: true
-  });
 })();
 </script>
 
