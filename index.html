@@ -586,6 +586,112 @@ cover.alt = "AZARAKH STUDIO Music Cover";
 })();
 </script>
 
+
+  
+<style>
+/* Final music player behavior */
+#azPlayer {
+  transition: none !important;
+}
+
+#azPlayer.azFinalDocked {
+  position: fixed !important;
+  top: 15px !important;
+  left: 15px !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  z-index: 999999 !important;
+}
+
+#azPlayer.azFinalCentered {
+  position: fixed !important;
+  top: 18px !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translateX(-50%) !important;
+  z-index: 999999 !important;
+}
+
+#azNotice {
+  transition: opacity 0.08s linear !important;
+}
+
+#azOrb {
+  display: none !important;
+}
+</style>
+
+<script>
+(() => {
+  const player = document.getElementById("azPlayer");
+  const notice = document.getElementById("azNotice");
+  const dismiss = document.getElementById("azDismiss");
+  const orb = document.getElementById("azOrb");
+
+  if (!player || !notice || !dismiss || !orb) return;
+
+  let docked = false;
+
+  function showOriginalCard() {
+    notice.classList.remove("hide");
+    notice.classList.add("show");
+    notice.style.display = "flex";
+    notice.style.visibility = "visible";
+    orb.classList.remove("show");
+  }
+
+  function dockCard() {
+    docked = true;
+
+    player.classList.remove("azFinalCentered");
+    player.classList.add("azFinalDocked");
+
+    showOriginalCard();
+    updateScrollOpacity();
+  }
+
+  function updateScrollOpacity() {
+    if (!docked) return;
+
+    const scroll = Math.max(0, window.scrollY);
+    const opacity = Math.max(0, 1 - scroll / 250);
+
+    notice.style.opacity = String(opacity);
+  }
+
+  // Keep the card centered during the first 40 seconds.
+  player.classList.remove("azDocked");
+  player.classList.add("azFinalCentered");
+  showOriginalCard();
+
+  // Override the old 15-second docking behavior.
+  setTimeout(() => {
+    if (!docked) {
+      player.classList.remove("azDocked");
+      player.classList.add("azFinalCentered");
+      showOriginalCard();
+    }
+  }, 15000);
+
+  // Dock after 40 seconds.
+  const dockTimer = setTimeout(dockCard, 40000);
+
+  // Clicking X docks the original card instead of hiding it.
+  dismiss.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    clearTimeout(dockTimer);
+    dockCard();
+  }, true);
+
+  window.addEventListener("scroll", updateScrollOpacity, {
+    passive: true
+  });
+})();
+</script>
+
   
 </body>
 </html>
