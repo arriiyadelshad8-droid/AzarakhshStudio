@@ -343,12 +343,14 @@
     <div id="azDetails">
       <div id="azSong">Cosmic Dreams</div>
       <div id="azArtist">Aria Delshad</div>
-      <div id="azPlaying">
-        <span class="azEqualizer">
-          <i></i><i></i><i></i><i></i>
-        </span>
-        NOW PLAYING
-      </div>
+
+<div id="azPlaying">
+  <span class="azEqualizer" id="azEq">
+    <i></i><i></i><i></i><i></i>
+  </span>
+  <span id="azStatusText">CLICK PLAY TO START</span>
+</div>
+      
     </div>
 
     <button class="azAction" id="azToggle"
@@ -418,6 +420,24 @@ cover.alt = "AZARAKH STUDIO Music Cover";
     toggle.setAttribute("aria-label",
       playing ? "Pause music" : "Play music");
   }
+  function updateButtons() {
+  const playing = !audio.paused;
+  toggle.textContent = playing ? "Ⅱ" : "▶";
+  orb.textContent = playing ? "Ⅱ" : "▶";
+  toggle.setAttribute("aria-label",
+    playing ? "Pause music" : "Play music");
+
+  const statusText = document.getElementById("azStatusText");
+  const eq = document.getElementById("azEq");
+
+  if (playing) {
+    statusText.textContent = "NOW PLAYING";
+    eq.style.display = "flex";
+  } else {
+    statusText.textContent = "CLICK PLAY TO START";
+    eq.style.display = "none";
+  }
+}
 
   function fadeIn() {
     clearInterval(fadeInterval);
