@@ -488,6 +488,85 @@ cover.alt = "AZARAKH STUDIO Music Cover";
 </script>
 
 
+<style>
+/* Dock the original music card at the top-left */
+#azPlayer.azDocked {
+  position: fixed !important;
+  top: 15px !important;
+  left: 15px !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  z-index: 999999 !important;
+  transition: left 1s ease, top 1s ease;
+}
+
+/* Keep the original card design */
+#azNotice {
+  transition: opacity 0.08s linear !important;
+}
+
+/* Never show the orb */
+#azOrb {
+  display: none !important;
+}
+</style>
+
+<script>
+(() => {
+  const player = document.getElementById("azPlayer");
+  const notice = document.getElementById("azNotice");
+  const orb = document.getElementById("azOrb");
+
+  if (!player || !notice || !orb) return;
+
+  let docked = false;
+
+  function keepOriginalCard() {
+    notice.classList.remove("hide");
+    notice.style.display = "flex";
+    orb.classList.remove("show");
+  }
+
+  // Prevent the old minimize function from replacing the card with the orb
+  const observer = new MutationObserver(() => {
+    if (docked) keepOriginalCard();
+  });
+
+  observer.observe(notice, {
+    attributes: true,
+    attributeFilter: ["class", "style"]
+  });
+
+  observer.observe(orb, {
+    attributes: true,
+    attributeFilter: ["class", "style"]
+  });
+
+  // Move the original card after 40 seconds
+  setTimeout(() => {
+    docked = true;
+    keepOriginalCard();
+    player.classList.add("azDocked");
+    updateScrollOpacity();
+  }, 40000);
+
+  // Fade according to the page's scroll position
+  function updateScrollOpacity() {
+    if (!docked) return;
+
+    const scroll = Math.max(0, window.scrollY);
+    const opacity = Math.max(0, 1 - scroll / 250);
+
+    notice.style.opacity = opacity;
+  }
+
+  window.addEventListener("scroll", updateScrollOpacity, {
+    passive: true
+  });
+})();
+</script>
+
   
 </body>
 </html>
