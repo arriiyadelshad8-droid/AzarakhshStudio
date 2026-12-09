@@ -578,6 +578,55 @@ cover.alt = "AZARAKH STUDIO Music Cover";
 })();
 </script>
 
+
+  
+<script>
+(() => {
+    const player = document.getElementById("azPlayer");
+    const notice = document.getElementById("azNotice");
+
+    if (!player || !notice) return;
+
+    let docked = false;
+
+    function updateOpacity() {
+        if (!docked) return;
+
+        // Fade out while scrolling down,
+        // fade in while scrolling up.
+        const scrollY = window.scrollY;
+
+        const opacity = Math.max(0, 1 - scrollY / 250);
+
+        notice.style.opacity = opacity;
+    }
+
+    function dockCard() {
+        if (docked) return;
+
+        docked = true;
+
+        player.classList.remove("azFinalCentered");
+        player.classList.add("azFinalDocked");
+
+        notice.style.display = "flex";
+        notice.style.visibility = "visible";
+        notice.classList.remove("hide");
+        notice.classList.add("show");
+
+        updateOpacity();
+    }
+
+    setTimeout(dockCard, 10000);
+
+    window.addEventListener("scroll", updateOpacity, {
+        passive: true
+    });
+
+})();
+</script>
+
+
   
 </body>
 </html>
