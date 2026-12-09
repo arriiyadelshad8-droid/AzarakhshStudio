@@ -626,28 +626,32 @@ cover.alt = "AZARAKH STUDIO Music Cover";
 })();
 </script>
 
-
-  <style>
+<style>
 #about-me-btn {
   position: fixed;
   top: 18px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 9999;
-  background: linear-gradient(135deg, #1e3a8a, #4f46e5);
-  color: #fff;
-  border: 1px solid #7dd3fc;
-  border-radius: 14px;
-  padding: 10px 22px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #e0f2fe;
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  border-radius: 16px;
+  padding: 10px 24px;
   font-size: 15px;
-  font-weight: bold;
+  font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 0 18px rgba(125, 211, 252, 0.45);
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  box-shadow: 0 0 18px rgba(125, 211, 252, 0.25);
+  transition: all 0.3s ease;
   font-family: system-ui, sans-serif;
 }
 #about-me-btn:hover {
-  box-shadow: 0 0 28px rgba(125, 211, 252, 0.7);
+  background: rgba(30, 41, 59, 0.75);
+  border-color: #7dd3fc;
+  box-shadow: 0 0 28px rgba(125, 211, 252, 0.5);
+  color: #fff;
 }
 </style>
 
