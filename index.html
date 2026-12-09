@@ -696,20 +696,37 @@ cover.alt = "AZARAKH STUDIO Music Cover";
 </script>
 
 <script>
-(function() {
+document.addEventListener("DOMContentLoaded", function() {
   const audio = document.getElementById("azAudio");
-  const statusText = document.getElementById("azStatusText");
-  const eq = document.getElementById("azEq");
+  const statusContainer = document.getElementById("azPlaying");
 
-  if (!audio || !statusText) return;
+  if (!audio || !statusContainer) return;
+
+  // ساخت عناصر اگر وجود نداشته باشند
+  let eq = document.getElementById("azEq");
+  let statusText = document.getElementById("azStatusText");
+
+  if (!eq) {
+    eq = document.createElement("span");
+    eq.className = "azEqualizer";
+    eq.id = "azEq";
+    eq.innerHTML = "<i></i><i></i><i></i><i></i>";
+    statusContainer.prepend(eq);
+  }
+
+  if (!statusText) {
+    statusText = document.createElement("span");
+    statusText.id = "azStatusText";
+    statusContainer.appendChild(statusText);
+  }
 
   function updateStatus() {
     if (!audio.paused) {
       statusText.textContent = "NOW PLAYING";
-      if (eq) eq.style.display = "flex";
+      eq.style.display = "flex";
     } else {
       statusText.textContent = "CLICK PLAY TO START";
-      if (eq) eq.style.display = "none";
+      eq.style.display = "none";
     }
   }
 
@@ -717,9 +734,11 @@ cover.alt = "AZARAKH STUDIO Music Cover";
   audio.addEventListener("pause", updateStatus);
   audio.addEventListener("ended", updateStatus);
 
-  // اجرای اولیه
-  updateStatus();
-})();
+  // چند بار چک کن (برای اطمینان)
+  setTimeout(updateStatus, 500);
+  setTimeout(updateStatus, 1500);
+  setTimeout(updateStatus, 3000);
+});
 </script>
 
   
