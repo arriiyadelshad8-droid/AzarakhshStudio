@@ -568,5 +568,24 @@ cover.alt = "AZARAKH STUDIO Music Cover";
 </script>
 
   
+<script>
+(() => {
+  const player = document.getElementById("azPlayer");
+  const notice = document.getElementById("azNotice");
+  const dismiss = document.getElementById("azDismiss");
+
+  if (!player || !notice || !dismiss) return;
+
+  dismiss.addEventListener("click", () => {
+    player.classList.add("azDocked");
+
+    notice.classList.remove("hide");
+    notice.style.display = "flex";
+    notice.style.opacity = "1";
+  }, true);
+})();
+</script>
+
+  
 </body>
 </html>
