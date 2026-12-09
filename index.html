@@ -694,6 +694,34 @@ cover.alt = "AZARAKH STUDIO Music Cover";
   });
 })();
 </script>
+
+<script>
+(function() {
+  const audio = document.getElementById("azAudio");
+  const statusText = document.getElementById("azStatusText");
+  const eq = document.getElementById("azEq");
+
+  if (!audio || !statusText) return;
+
+  function updateStatus() {
+    if (!audio.paused) {
+      statusText.textContent = "NOW PLAYING";
+      if (eq) eq.style.display = "flex";
+    } else {
+      statusText.textContent = "CLICK PLAY TO START";
+      if (eq) eq.style.display = "none";
+    }
+  }
+
+  audio.addEventListener("play", updateStatus);
+  audio.addEventListener("pause", updateStatus);
+  audio.addEventListener("ended", updateStatus);
+
+  // اجرای اولیه
+  updateStatus();
+})();
+</script>
+
   
 </body>
 </html>
