@@ -1262,5 +1262,47 @@ document.addEventListener("DOMContentLoaded", function() {
 })();
 </script>
 
+  <style>
+  #azPlayer {
+    transition: opacity 0.35s ease, filter 0.35s ease !important;
+  }
+
+  #azPlayer.azScrollTransparent {
+    opacity: 0.22 !important;
+    filter: blur(0.3px);
+    pointer-events: none;
+  }
+
+  #azPlayer.azScrollTransparent:hover {
+    opacity: 1 !important;
+    filter: none;
+    pointer-events: auto;
+  }
+</style>
+
+<script>
+(function () {
+  const player = document.getElementById("azPlayer");
+  if (!player) return;
+
+  let scrollTimeout;
+
+  window.addEventListener("scroll", function () {
+    const shouldFade = window.scrollY > 80;
+
+    player.classList.toggle("azScrollTransparent", shouldFade);
+
+    clearTimeout(scrollTimeout);
+
+    if (shouldFade) {
+      scrollTimeout = setTimeout(function () {
+        player.classList.add("azScrollTransparent");
+      }, 120);
+    }
+  }, { passive: true });
+})();
+</script>
+
+  
 </body>
 </html>
