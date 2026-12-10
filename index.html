@@ -1377,6 +1377,89 @@ document.addEventListener("DOMContentLoaded", function() {
 })();
 </script>
 
+
+<script>
+(() => {
+  const audio = document.getElementById("azAudio");
+
+  if (!audio) return;
+
+  const playButtons = [
+    document.getElementById("azToggle"),
+    document.getElementById("azOrb"),
+    document.getElementById("azMobileMusicButton")
+  ].filter(Boolean);
+
+  audio.volume = 0.35;
+  audio.muted = false;
+
+  async function handleMusicClick(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    // If music is already playing silently, restore its volume.
+    if (!audio.paused && (audio.volume === 0 || audio.muted)) {
+      audio.muted = false;
+      audio.volume = 0.35;
+      return;
+    }
+
+    // Pause if music is already audible.
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    // Start playback directly from the user's click.
+    try {
+      audio.muted = false;
+      audio.volume = 0.35;
+
+      await audio.play();
+
+    } catch (error) {
+      console.error("Music playback failed:", error);
+
+      const status = document.getElementById("azStatusText");
+      if (status) {
+        status.textContent = "PLAYBACK ERROR";
+      }
+    }
+  }
+
+  playButtons.forEach(button => {
+    button.addEventListener("click", handleMusicClick, true);
+  });
+
+  function updateMusicUI() {
+    const playing = !audio.paused;
+
+    ["azToggle", "azOrb", "azMobileMusicButton"].forEach(id => {
+      const button = document.getElementById(id);
+      if (button) button.textContent = playing ? "Ⅱ" : "▶";
+    });
+
+    const status = document.getElementById("azStatusText");
+    const equalizer = document.getElementById("azEq");
+
+    if (status) {
+      status.textContent = playing ? "NOW PLAYING" : "CLICK PLAY TO START";
+    }
+
+    if (equalizer) {
+      equalizer.style.display = playing ? "flex" : "none";
+    }
+  }
+
+  audio.addEventListener("play", updateMusicUI);
+  audio.addEventListener("pause", updateMusicUI);
+  audio.addEventListener("volumechange", updateMusicUI);
+
+  updateMusicUI();
+})();
+</script>
+
   
 </body>
 </html>
