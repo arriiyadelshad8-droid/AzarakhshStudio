@@ -647,95 +647,107 @@ cover.alt = "AZARAKH STUDIO Music Cover";
 </script>
 
 <style>
-#about-me-btn {
-  position: fixed;
-  top: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 9999;
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #e0f2fe;
-  border: 1px solid rgba(125, 211, 252, 0.45);
-  border-radius: 16px;
-  padding: 10px 24px;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 0 18px rgba(125, 211, 252, 0.25);
-  transition: all 0.3s ease;
-  font-family: system-ui, sans-serif;
+  
+#studio-top-links {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    transition: opacity .3s ease;
 }
-#about-me-btn:hover {
-  background: rgba(30, 41, 59, 0.75);
-  border-color: #7dd3fc;
-  box-shadow: 0 0 28px rgba(125, 211, 252, 0.5);
-  color: #fff;
+
+#studio-top-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 24px;
+
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: #e0f2fe;
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    border-radius: 16px;
+
+    font-family: system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    box-shadow: 0 0 18px rgba(125, 211, 252, 0.25);
+
+    transition: all .3s ease;
+}
+
+#studio-top-links a:hover {
+    background: rgba(30, 41, 59, 0.75);
+    border-color: #7dd3fc;
+    box-shadow: 0 0 28px rgba(125, 211, 252, 0.5);
+    color: #fff;
+}
+
+@media(max-width: 500px) {
+    #studio-top-links a {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    #studio-top-links {
+        gap: 6px;
+    }
 }
 </style>
 
-<a id="about-me-btn" href="indexx.html">About Aria Delshad</a>
-  <!-- NEW BUTTON -->
-<a href="updates.html" style="...">
-   Updates to the products
-</a>
-<a
-    href="updates.html"
-    style="
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        vertical-align: middle;
-        margin-left: 9px;
-        padding: 12px 25px;
-        border-radius: 17px;
-        border: 1px solid rgba(119, 204, 255, 0.38);
-        color: #e9f5ff;
-        text-decoration: none;
-        font-family: inherit;
-        font-size: 15px;
-        font-weight: 700;
-        background: linear-gradient(
-            135deg,
-            rgba(16, 29, 48, 0.96),
-            rgba(13, 24, 42, 0.96)
-        );
-        box-shadow:
-            0 0 15px rgba(75, 174, 255, 0.10),
-            inset 0 0 10px rgba(120, 200, 255, 0.035);
-        transition: all 0.25s ease;
-    "
-    onmouseover="
-        this.style.borderColor='rgba(129, 218, 255, 0.8)';
-        this.style.boxShadow='0 0 20px rgba(73, 176, 255, 0.25)';
-        this.style.transform='translateY(-2px)';
-    "
-    onmouseout="
-        this.style.borderColor='rgba(119, 204, 255, 0.38)';
-        this.style.boxShadow='0 0 15px rgba(75, 174, 255, 0.10)';
-        this.style.transform='translateY(0)';
-    "
->
-    Studio Updates
-</a>
+
+<div id="studio-top-links">
+
+    <a id="about-me-btn" href="indexx.html">
+        About Aria Delshad
+    </a>
+
+    <a id="studio-updates-btn" href="updates.html">
+        Studio Updates
+    </a>
+
+</div>
 
 
 <script>
-(function() {
-  const btn = document.getElementById('about-me-btn');
-  let lastScroll = 0;
-  window.addEventListener('scroll', function() {
-    const current = window.pageYOffset || document.documentElement.scrollTop;
-    if (current > lastScroll && current > 80) {
-      btn.style.opacity = '0';
-      btn.style.pointerEvents = 'none';
-    } else {
-      btn.style.opacity = '1';
-      btn.style.pointerEvents = 'auto';
-    }
-    lastScroll = current <= 0 ? 0 : current;
-  });
+(() => {
+    const buttons = document.getElementById("studio-top-links");
+
+    if (!buttons) return;
+
+    let lastScroll = 0;
+
+    window.addEventListener("scroll", () => {
+
+        const current =
+            window.pageYOffset ||
+            document.documentElement.scrollTop;
+
+        if (current > lastScroll && current > 80) {
+            buttons.style.opacity = "0";
+            buttons.style.pointerEvents = "none";
+        } else {
+            buttons.style.opacity = "1";
+            buttons.style.pointerEvents = "auto";
+        }
+
+        lastScroll = Math.max(0, current);
+
+    }, { passive: true });
+
 })();
 </script>
 
