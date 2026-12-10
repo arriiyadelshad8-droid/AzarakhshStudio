@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Azarakhsh Studio</title>
-  <link rel="icon" type="image/jpeg" href="m2Lg2.jpg" />
+  <link rel="icon" href="./m2Lg2.jpg?v=2" type="image/jpeg">
+<link rel="shortcut icon" href="./m2Lg2.jpg?v=2" type="image/jpeg">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -1300,6 +1301,79 @@ document.addEventListener("DOMContentLoaded", function() {
       }, 120);
     }
   }, { passive: true });
+})();
+</script>
+
+
+<style>
+/* Restore the music card's movement animation */
+#azPlayer {
+  transition:
+    top 0.6s ease,
+    left 0.6s ease,
+    right 0.6s ease,
+    transform 0.6s ease,
+    opacity 0.35s ease,
+    filter 0.35s ease !important;
+  will-change: left, top, transform, opacity;
+}
+
+/* Keep the left-docking animation */
+#azPlayer.azFinalDocked {
+  top: 15px !important;
+  left: 15px !important;
+  right: auto !important;
+  transform: none !important;
+}
+
+/* Show the bottom button on tablets */
+@media screen and (min-width: 701px) and (max-width: 1100px) {
+  #azScrollBottom {
+    display: flex !important;
+    position: fixed !important;
+    left: 16px !important;
+    right: auto !important;
+    bottom: 18px !important;
+    z-index: 1000004 !important;
+  }
+}
+</style>
+
+<script>
+(function () {
+  let button = document.getElementById("azScrollBottom");
+
+  // Create the button if it does not exist
+  if (!button) {
+    button = document.createElement("button");
+    button.id = "azScrollBottom";
+    button.type = "button";
+    button.textContent = "↓";
+    button.title = "Go to bottom";
+    document.body.appendChild(button);
+  }
+
+  // Ensure it works on tablets
+  const isTablet = window.matchMedia(
+    "(min-width: 701px) and (max-width: 1100px)"
+  );
+
+  function updateButtonVisibility() {
+    if (isTablet.matches) {
+      button.style.setProperty("display", "flex", "important");
+    }
+  }
+
+  updateButtonVisibility();
+  window.addEventListener("resize", updateButtonVisibility);
+
+  // Scroll smoothly to the bottom
+  button.addEventListener("click", function () {
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: "smooth"
+    });
+  });
 })();
 </script>
 
