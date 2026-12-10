@@ -8,718 +8,487 @@
 <title>Azarakhsh Studio | Update Center</title>
 
 <style>
-
-/* =========================================
-   AZARAKHSH STUDIO - UPDATE CENTER
-   COMPLETE INDEPENDENT PAGE
-========================================= */
-
 :root {
-    --background: #090e19;
-    --card: #111c2d;
-    --card-dark: #101a2a;
-    --cyan: #8bdcff;
-    --blue: #55bfff;
-    --purple: #a99aff;
-    --green: #8cffb7;
-    --orange: #ffb36b;
-    --white: #edf5ff;
-    --muted: #a0afc2;
+    --background:#090e19;
+    --card:#111c2d;
+    --card-dark:#101a2a;
+    --cyan:#8bdcff;
+    --blue:#55bfff;
+    --purple:#a99aff;
+    --green:#8cffb7;
+    --orange:#ffb36b;
+    --white:#edf5ff;
+    --muted:#a0afc2;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 html {
-    scroll-behavior: smooth;
-    background: var(--background);
+    scroll-behavior:smooth;
+    background:var(--background);
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    color: var(--white);
-    font-family: "Segoe UI", Arial, sans-serif;
-
+    margin:0;
+    min-height:100vh;
+    color:var(--white);
+    font-family:"Segoe UI",Arial,sans-serif;
     background:
-        radial-gradient(
-            ellipse at 50% -15%,
-            rgba(63, 104, 190, .19),
-            transparent 50%
-        ),
-        radial-gradient(
-            circle at 5% 70%,
-            rgba(40, 124, 185, .09),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 95% 80%,
-            rgba(117, 76, 190, .08),
-            transparent 35%
-        ),
+        radial-gradient(ellipse at 50% -15%,rgba(63,104,190,.19),transparent 50%),
+        radial-gradient(circle at 5% 70%,rgba(40,124,185,.09),transparent 35%),
+        radial-gradient(circle at 95% 80%,rgba(117,76,190,.08),transparent 35%),
         #090e19;
-
-    overflow-x: hidden;
+    overflow-x:hidden;
 }
-
-/* STAR BACKGROUND */
 
 body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: .36;
-
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:.36;
     background-image:
-        radial-gradient(1px 1px at 10% 20%, white 98%, transparent),
-        radial-gradient(1px 1px at 80% 15%, #9bdcff 98%, transparent),
-        radial-gradient(1px 1px at 65% 75%, white 98%, transparent),
-        radial-gradient(1px 1px at 30% 85%, #a99aff 98%, transparent),
-        radial-gradient(1px 1px at 90% 55%, white 98%, transparent);
-
-    background-size: 300px 280px;
+        radial-gradient(1px 1px at 10% 20%,white 98%,transparent),
+        radial-gradient(1px 1px at 80% 15%,#9bdcff 98%,transparent),
+        radial-gradient(1px 1px at 65% 75%,white 98%,transparent),
+        radial-gradient(1px 1px at 30% 85%,#a99aff 98%,transparent),
+        radial-gradient(1px 1px at 90% 55%,white 98%,transparent);
+    background-size:300px 280px;
 }
 
-button, a {
-    font-family: inherit;
-}
+button,a { font-family:inherit; }
 
 .page {
-    position: relative;
-    z-index: 1;
-    width: min(1450px, 94%);
-    margin: auto;
-    padding: 23px 0 75px;
+    position:relative;
+    z-index:1;
+    width:min(1450px,94%);
+    margin:auto;
+    padding:23px 0 75px;
 }
 
-/* =========================================
-   TOP NAVIGATION
-========================================= */
+/* TOP NAVIGATION */
 
 .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:24px;
 }
 
-/* Same visual language as About Aria Delshad */
-
 .studio-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 12px 25px;
-
-    border-radius: 17px;
-
-    border: 1px solid rgba(119, 204, 255, .38);
-
-    color: #e9f5ff;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 700;
-
-    background: linear-gradient(
-        135deg,
-        rgba(16, 29, 48, .96),
-        rgba(13, 24, 42, .96)
-    );
-
-    box-shadow:
-        0 0 15px rgba(75, 174, 255, .10),
-        inset 0 0 10px rgba(120, 200, 255, .035);
-
-    transition: all .25s ease;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 25px;
+    border-radius:17px;
+    border:1px solid rgba(119,204,255,.38);
+    color:#e9f5ff;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:700;
+    background:linear-gradient(135deg,rgba(16,29,48,.96),rgba(13,24,42,.96));
+    box-shadow:0 0 15px rgba(75,174,255,.10),inset 0 0 10px rgba(120,200,255,.035);
+    transition:all .25s ease;
 }
 
 .studio-button:hover {
-    background: linear-gradient(
-        135deg,
-        rgba(28, 58, 91, .98),
-        rgba(35, 39, 85, .98)
-    );
-
-    border-color: rgba(129, 218, 255, .8);
-
-    box-shadow:
-        0 0 20px rgba(73, 176, 255, .25),
-        inset 0 0 12px rgba(120, 200, 255, .08);
-
-    transform: translateY(-2px);
+    background:linear-gradient(135deg,rgba(28,58,91,.98),rgba(35,39,85,.98));
+    border-color:rgba(129,218,255,.8);
+    box-shadow:0 0 20px rgba(73,176,255,.25),inset 0 0 12px rgba(120,200,255,.08);
+    transform:translateY(-2px);
 }
 
-/* FULLSCREEN BUTTON */
+/* FULLSCREEN */
 
 .fullscreen-button {
-    width: 62px;
-    height: 62px;
-
-    border-radius: 50%;
-    border: 1px solid rgba(125, 211, 255, .7);
-
-    color: white;
-
-    background: linear-gradient(
-        135deg,
-        #285bcb,
-        #563bd5
-    );
-
-    box-shadow:
-        0 0 22px rgba(64, 160, 255, .35),
-        inset 0 0 10px rgba(255,255,255,.1);
-
-    display: grid;
-    place-items: center;
-
-    cursor: pointer;
-    transition: .25s;
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    border:1px solid rgba(125,211,255,.7);
+    color:white;
+    background:linear-gradient(135deg,#285bcb,#563bd5);
+    box-shadow:0 0 22px rgba(64,160,255,.35),inset 0 0 10px rgba(255,255,255,.1);
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    transition:.25s;
 }
 
 .fullscreen-button:hover {
-    transform: scale(1.07);
-    box-shadow: 0 0 30px rgba(75, 180, 255, .55);
+    transform:scale(1.07);
+    box-shadow:0 0 30px rgba(75,180,255,.55);
 }
 
 .fullscreen-button svg {
-    width: 22px;
-    height: 22px;
-    stroke: white;
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
+    width:22px;
+    height:22px;
+    stroke:white;
+    fill:none;
+    stroke-width:1.8;
+    stroke-linecap:round;
 }
 
-/* =========================================
-   HERO
-========================================= */
+/* HERO */
 
 .hero {
-    text-align: center;
-    padding: 10px 15px 48px;
+    text-align:center;
+    padding:10px 15px 48px;
 }
 
 .eyebrow {
-    color: var(--cyan);
-    font-size: 12px;
-    letter-spacing: 5px;
-    text-shadow: 0 0 13px rgba(91, 196, 255, .6);
+    color:var(--cyan);
+    font-size:12px;
+    letter-spacing:5px;
+    text-shadow:0 0 13px rgba(91,196,255,.6);
 }
 
 .hero h1 {
-    margin: 13px 0;
-
-    font-size: clamp(36px, 5vw, 59px);
-    font-weight: 800;
-    letter-spacing: -1.5px;
-
-    background: linear-gradient(
-        90deg,
-        #91b9ff,
-        #b59bff,
-        #8bdcff
-    );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-
-    filter: drop-shadow(
-        0 0 15px rgba(134,147,255,.22)
-    );
+    margin:13px 0;
+    font-size:clamp(36px,5vw,59px);
+    font-weight:800;
+    letter-spacing:-1.5px;
+    background:linear-gradient(90deg,#91b9ff,#b59bff,#8bdcff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 0 15px rgba(134,147,255,.22));
 }
 
 .hero p {
-    max-width: 760px;
-    margin: auto;
-
-    color: #b7c3d2;
-    font-size: 15px;
-    line-height: 1.9;
+    max-width:760px;
+    margin:auto;
+    color:#b7c3d2;
+    font-size:15px;
+    line-height:1.9;
 }
 
-/* =========================================
-   PRODUCT CARDS
-========================================= */
+/* PRODUCT CARDS */
 
 .product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    align-items: start;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:25px;
+    align-items:start;
 }
 
 .product-card {
-    min-width: 0;
-    overflow: hidden;
-
-    border-radius: 25px;
-    border: 1px solid rgba(104, 180, 218, .3);
-
-    background: linear-gradient(
-        145deg,
-        rgba(19, 31, 49, .97),
-        rgba(14, 24, 40, .97)
-    );
-
-    box-shadow:
-        0 16px 42px rgba(0,0,0,.2),
-        inset 0 1px rgba(255,255,255,.035);
-
-    transition: .3s;
+    min-width:0;
+    overflow:hidden;
+    border-radius:25px;
+    border:1px solid rgba(104,180,218,.3);
+    background:linear-gradient(145deg,rgba(19,31,49,.97),rgba(14,24,40,.97));
+    box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035);
+    transition:.3s;
 }
 
 .product-card:hover {
-    transform: translateY(-5px);
-
-    border-color: rgba(119,211,255,.55);
-
-    box-shadow:
-        0 20px 45px rgba(0,0,0,.3),
-        0 0 25px rgba(56,163,225,.12);
+    transform:translateY(-5px);
+    border-color:rgba(119,211,255,.55);
+    box-shadow:0 20px 45px rgba(0,0,0,.3),0 0 25px rgba(56,163,225,.12);
 }
 
-/* PRODUCT HEADER */
-
 .product-header {
-    padding: 25px 23px 21px;
-
-    border-bottom: 1px solid rgba(110,180,220,.14);
-
-    background: linear-gradient(
-        120deg,
-        rgba(33, 76, 115, .12),
-        transparent
-    );
+    padding:25px 23px 21px;
+    border-bottom:1px solid rgba(110,180,220,.14);
+    background:linear-gradient(120deg,rgba(33,76,115,.12),transparent);
 }
 
 .product-name {
-    display: inline-block;
-    position: relative;
-
-    margin: 0 0 9px;
-
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: .2px;
-
-    color: #a9ddff;
-
-    text-shadow:
-        0 0 8px rgba(91,190,255,.55),
-        0 0 20px rgba(75,169,255,.3);
+    display:inline-block;
+    position:relative;
+    margin:0 0 9px;
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:.2px;
+    color:#a9ddff;
+    text-shadow:0 0 8px rgba(91,190,255,.55),0 0 20px rgba(75,169,255,.3);
 }
 
-/* SOFT LIGHT WAVES */
-
 .product-name::after {
-    content: "";
-    position: absolute;
-    inset: -3px -12px;
-
-    pointer-events: none;
-
-    background: linear-gradient(
-        110deg,
-        transparent 25%,
-        rgba(190,239,255,.14) 50%,
-        transparent 70%
-    );
-
-    background-size: 220% 100%;
-    animation: wave 7s ease-in-out infinite;
+    content:"";
+    position:absolute;
+    inset:-3px -12px;
+    pointer-events:none;
+    background:linear-gradient(110deg,transparent 25%,rgba(190,239,255,.14) 50%,transparent 70%);
+    background-size:220% 100%;
+    animation:wave 7s ease-in-out infinite;
 }
 
 @keyframes wave {
-    0%, 100% {
-        background-position: 120% 0;
-    }
-
-    50% {
-        background-position: -120% 0;
-    }
+    0%,100% { background-position:120% 0; }
+    50% { background-position:-120% 0; }
 }
 
 .product-subtitle {
-    color: #8296ad;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+    color:#8296ad;
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
 }
 
-/* CURRENT VERSION */
-
 .latest-version {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-
-    margin-top: 15px;
-    padding: 8px 12px;
-
-    border-radius: 9px;
-    border: 1px solid rgba(113,180,218,.18);
-
-    background: rgba(5,13,24,.65);
-
-    color: #aebdd0;
-    font-size: 12px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:15px;
+    padding:8px 12px;
+    border-radius:9px;
+    border:1px solid rgba(113,180,218,.18);
+    background:rgba(5,13,24,.65);
+    color:#aebdd0;
+    font-size:12px;
 }
 
 .latest-version strong {
-    color: var(--green);
-
-    text-shadow:
-        0 0 12px rgba(110,255,166,.45);
+    color:var(--green);
+    text-shadow:0 0 12px rgba(110,255,166,.45);
 }
 
-/* PRODUCT UPDATE BUTTON */
-
 .view-updates {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-top: 16px;
-    padding: 10px 19px;
-
-    border-radius: 13px;
-    border: 1px solid rgba(119, 204, 255, .38);
-
-    color: #e9f5ff;
-    text-decoration: none;
-
-    font-size: 12px;
-    font-weight: 700;
-
-    background: linear-gradient(
-        135deg,
-        rgba(16, 29, 48, .96),
-        rgba(13, 24, 42, .96)
-    );
-
-    box-shadow:
-        0 0 15px rgba(75, 174, 255, .10),
-        inset 0 0 10px rgba(120, 200, 255, .035);
-
-    transition: all .25s ease;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:16px;
+    padding:10px 19px;
+    border-radius:13px;
+    border:1px solid rgba(119,204,255,.38);
+    color:#e9f5ff;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:700;
+    background:linear-gradient(135deg,rgba(16,29,48,.96),rgba(13,24,42,.96));
+    box-shadow:0 0 15px rgba(75,174,255,.10),inset 0 0 10px rgba(120,200,255,.035);
+    transition:all .25s ease;
 }
 
 .view-updates:hover {
-    background: linear-gradient(
-        135deg,
-        rgba(28, 58, 91, .98),
-        rgba(35, 39, 85, .98)
-    );
-
-    border-color: rgba(129, 218, 255, .8);
-
-    box-shadow:
-        0 0 20px rgba(73, 176, 255, .25),
-        inset 0 0 12px rgba(120, 200, 255, .08);
-
-    transform: translateY(-2px);
+    background:linear-gradient(135deg,rgba(28,58,91,.98),rgba(35,39,85,.98));
+    border-color:rgba(129,218,255,.8);
+    box-shadow:0 0 20px rgba(73,176,255,.25),inset 0 0 12px rgba(120,200,255,.08);
+    transform:translateY(-2px);
 }
 
-/* =========================================
-   UPDATE HISTORY
-========================================= */
+/* UPDATE HISTORY */
 
 .history {
-    padding: 21px;
-    scroll-margin-top: 25px;
+    padding:21px;
+    scroll-margin-top:25px;
 }
 
 .history-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-
-    margin-bottom: 17px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:17px;
 }
 
 .history-title h3 {
-    margin: 0;
-    font-size: 14px;
-    color: #dcecff;
+    margin:0;
+    font-size:14px;
+    color:#dcecff;
 }
 
 .update-count {
-    color: #94a9bf;
-    font-size: 11px;
-
-    padding: 5px 10px;
-    border-radius: 20px;
-
-    border: 1px solid rgba(110,170,210,.17);
-    background: rgba(5,12,22,.6);
+    color:#94a9bf;
+    font-size:11px;
+    padding:5px 10px;
+    border-radius:20px;
+    border:1px solid rgba(110,170,210,.17);
+    background:rgba(5,12,22,.6);
 }
-
-/* INDIVIDUAL UPDATE */
 
 .update-item {
-    position: relative;
-
-    margin-bottom: 15px;
-    padding: 18px 16px;
-
-    border: 1px solid rgba(110,178,220,.18);
-    border-radius: 16px;
-
-    background: linear-gradient(
-        145deg,
-        rgba(23,39,61,.92),
-        rgba(12,22,37,.95)
-    );
-
-    box-shadow: inset 0 1px rgba(255,255,255,.025);
-
-    transition: .25s;
+    position:relative;
+    margin-bottom:15px;
+    padding:18px 16px;
+    border:1px solid rgba(110,178,220,.18);
+    border-radius:16px;
+    background:linear-gradient(145deg,rgba(23,39,61,.92),rgba(12,22,37,.95));
+    box-shadow:inset 0 1px rgba(255,255,255,.025);
+    transition:.25s;
 }
 
-.update-item:last-child {
-    margin-bottom: 0;
-}
+.update-item:last-child { margin-bottom:0; }
 
 .update-item:hover {
-    border-color: rgba(116,207,255,.4);
-    box-shadow: 0 0 18px rgba(65,164,220,.09);
+    border-color:rgba(116,207,255,.4);
+    box-shadow:0 0 18px rgba(65,164,220,.09);
 }
 
 .update-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-
-    margin-bottom: 13px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    margin-bottom:13px;
 }
 
 .update-type {
-    display: inline-block;
-
-    padding: 6px 10px;
-    border-radius: 7px;
-
-    color: #a9dcff;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-
-    border: 1px solid rgba(112,193,255,.24);
-    background: rgba(49,124,186,.13);
-
-    text-transform: uppercase;
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:7px;
+    color:#a9dcff;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+    border:1px solid rgba(112,193,255,.24);
+    background:rgba(49,124,186,.13);
+    text-transform:uppercase;
 }
 
 .update-date {
-    color: #8093a9;
-    font-size: 11px;
+    color:#8093a9;
+    font-size:11px;
 }
 
 .update-title {
-    margin: 0 0 10px;
-
-    color: #f0f6ff;
-    font-size: 16px;
-    line-height: 1.5;
+    margin:0 0 10px;
+    color:#f0f6ff;
+    font-size:16px;
+    line-height:1.5;
 }
 
 .update-description {
-    margin: 0;
-
-    color: #aab9ca;
-    font-size: 13px;
-    line-height: 1.9;
-
-    white-space: pre-line;
-    overflow-wrap: anywhere;
+    margin:0;
+    color:#aab9ca;
+    font-size:13px;
+    line-height:1.9;
+    white-space:pre-line;
+    overflow-wrap:anywhere;
 }
 
-/* =========================================
-   VERSION UPGRADE
-========================================= */
-
 .version-transition {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    margin-top: 18px;
-    padding: 11px 10px;
-
-    border-radius: 11px;
-
-    background: rgba(4,11,21,.48);
-    border: 1px solid rgba(105,161,197,.12);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:18px;
+    padding:11px 10px;
+    border-radius:11px;
+    background:rgba(4,11,21,.48);
+    border:1px solid rgba(105,161,197,.12);
 }
 
 .version-old {
-    flex: 1;
-
-    color: var(--orange);
-    font-size: 13px;
-    font-weight: 800;
-    text-align: center;
-
-    text-shadow: 0 0 9px rgba(255,164,93,.2);
-    overflow-wrap: anywhere;
+    flex:1;
+    color:var(--orange);
+    font-size:13px;
+    font-weight:800;
+    text-align:center;
+    text-shadow:0 0 9px rgba(255,164,93,.2);
+    overflow-wrap:anywhere;
 }
 
 .version-arrow {
-    color: var(--green);
-    font-size: 23px;
-
-    text-shadow:
-        0 0 12px rgba(102,255,159,.65);
-
-    flex-shrink: 0;
+    color:var(--green);
+    font-size:23px;
+    text-shadow:0 0 12px rgba(102,255,159,.65);
+    flex-shrink:0;
 }
 
 .version-new {
-    flex: 1;
-
-    color: var(--green);
-    font-size: 14px;
-    font-weight: 900;
-    text-align: center;
-
-    text-shadow:
-        0 0 8px rgba(113,255,169,.35),
-        0 0 17px rgba(113,255,169,.18);
-
-    overflow-wrap: anywhere;
+    flex:1;
+    color:var(--green);
+    font-size:14px;
+    font-weight:900;
+    text-align:center;
+    text-shadow:0 0 8px rgba(113,255,169,.35),0 0 17px rgba(113,255,169,.18);
+    overflow-wrap:anywhere;
 }
 
-/* EMPTY HISTORY */
-
 .no-updates {
-    text-align: center;
-    padding: 28px 12px;
-
-    color: #7e91a8;
-    font-size: 13px;
-    line-height: 1.8;
-
-    border: 1px dashed rgba(112,163,200,.2);
-    border-radius: 14px;
-
-    background: rgba(5,12,22,.25);
+    text-align:center;
+    padding:28px 12px;
+    color:#7e91a8;
+    font-size:13px;
+    line-height:1.8;
+    border:1px dashed rgba(112,163,200,.2);
+    border-radius:14px;
+    background:rgba(5,12,22,.25);
 }
 
 .no-updates span {
-    display: block;
-    font-size: 25px;
-    margin-bottom: 8px;
+    display:block;
+    font-size:25px;
+    margin-bottom:8px;
 }
 
-/* =========================================
-   FULLSCREEN EXIT BUTTON
-========================================= */
+/* FULLSCREEN EXIT */
 
 .exit-fullscreen {
-    display: none;
-
-    position: fixed;
-    right: 22px;
-    bottom: 22px;
-    z-index: 99999;
-
-    width: 64px;
-    height: 64px;
-
-    border-radius: 50%;
-    border: 2px solid #82dfff;
-
-    color: #8cddff;
-    background: rgba(11,24,42,.92);
-
-    font-size: 35px;
-    font-weight: 300;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 0 20px rgba(80,191,255,.3),
-        inset 0 0 12px rgba(80,191,255,.08);
-
-    transition: .25s;
+    display:none;
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:99999;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    border:2px solid #82dfff;
+    color:#8cddff;
+    background:rgba(11,24,42,.92);
+    font-size:35px;
+    font-weight:300;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(80,191,255,.3),inset 0 0 12px rgba(80,191,255,.08);
+    transition:.25s;
 }
 
 .exit-fullscreen:hover {
-    background: rgba(34,76,112,.95);
-    transform: scale(1.08);
-
-    box-shadow:
-        0 0 30px rgba(80,191,255,.55);
+    background:rgba(34,76,112,.95);
+    transform:scale(1.08);
+    box-shadow:0 0 30px rgba(80,191,255,.55);
 }
 
 body.is-fullscreen .exit-fullscreen {
-    display: grid;
-    place-items: center;
+    display:grid;
+    place-items:center;
 }
 
 body.is-fullscreen .fullscreen-button {
-    display: none;
+    display:none;
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* RESPONSIVE */
 
-@media (max-width: 1000px) {
-
+@media(max-width:1000px) {
     .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns:repeat(2,minmax(0,1fr));
     }
-
 }
 
-@media (max-width: 650px) {
-
+@media(max-width:650px) {
     .page {
-        width: 92%;
-        padding-top: 16px;
+        width:92%;
+        padding-top:16px;
     }
 
     .product-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        grid-template-columns:1fr;
+        gap:20px;
     }
 
-    .hero {
-        padding-bottom: 30px;
-    }
-
-    .hero p {
-        font-size: 13px;
-    }
+    .hero { padding-bottom:30px; }
+    .hero p { font-size:13px; }
 
     .studio-button {
-        padding: 11px 17px;
-        font-size: 12px;
+        padding:11px 17px;
+        font-size:12px;
     }
 
     .fullscreen-button {
-        width: 49px;
-        height: 49px;
+        width:49px;
+        height:49px;
     }
 
     .exit-fullscreen {
-        width: 57px;
-        height: 57px;
-        right: 15px;
-        bottom: 15px;
+        width:57px;
+        height:57px;
+        right:15px;
+        bottom:15px;
     }
-
 }
-
 </style>
 </head>
 
@@ -727,68 +496,36 @@ body.is-fullscreen .fullscreen-button {
 
 <div class="page">
 
-    <!-- TOP NAVIGATION -->
+<header class="topbar">
+    <a href="index.html" class="studio-button">
+        Back to Studio
+    </a>
 
-    <header class="topbar">
+    <button class="fullscreen-button" id="fullscreenButton" aria-label="Enter Fullscreen">
+        <svg viewBox="0 0 24 24">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+            <path d="M16 3h3a2 2 0 0 1 2 2v3"/>
+            <path d="M21 16v3a2 2 0 0 1-2 2h-3"/>
+            <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+    </button>
+</header>
 
-        <a href="index.html" class="studio-button">
-            Back to Studio
-        </a>
+<section class="hero">
+    <div class="eyebrow">AZARAKHSH STUDIO</div>
+    <h1>Update Center</h1>
+    <p>
+        Explore the latest updates, improvements,
+        new features and version releases across
+        Azarakhsh Studio products.
+    </p>
+</section>
 
-        <button
-            class="fullscreen-button"
-            id="fullscreenButton"
-            aria-label="Enter Fullscreen">
-
-            <svg viewBox="0 0 24 24">
-                <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
-                <path d="M16 3h3a2 2 0 0 1 2 2v3"/>
-                <path d="M21 16v3a2 2 0 0 1-2 2h-3"/>
-                <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
-            </svg>
-
-        </button>
-
-    </header>
-
-
-    <!-- PAGE INTRODUCTION -->
-
-    <section class="hero">
-
-        <div class="eyebrow">
-            AZARAKHSH STUDIO
-        </div>
-
-        <h1>Update Center</h1>
-
-        <p>
-            Explore the latest updates, improvements,
-            new features and version releases across
-            Azarakhsh Studio products.
-        </p>
-
-    </section>
-
-
-    <!-- PRODUCT CARDS -->
-
-    <main class="product-grid" id="productGrid"></main>
+<main class="product-grid" id="productGrid"></main>
 
 </div>
 
-
-<!-- FULLSCREEN EXIT BUTTON -->
-
-<button
-    class="exit-fullscreen"
-    id="exitFullscreen"
-    aria-label="Exit Fullscreen">
-
-    ×
-
-</button>
-
+<button class="exit-fullscreen" id="exitFullscreen" aria-label="Exit Fullscreen">×</button>
 
 <script>
 
@@ -798,18 +535,11 @@ body.is-fullscreen .fullscreen-button {
 ====================================================
 
 All updates are written here by the developer.
+Visitors cannot add, edit or delete updates.
+No localStorage or browser database is used.
 
-Visitors CANNOT:
-- Add updates
-- Edit updates
-- Delete updates
-- Save updates
-
-There is NO localStorage or browser database.
-
-Put the newest update FIRST.
+Newest updates should be placed FIRST.
 */
-
 
 const products = [
 
@@ -819,96 +549,68 @@ const products = [
 
     {
         id: "book",
-
         name: "Azarakhsh Book",
-
         subtitle: "SCI-FI STORY PROJECT",
-
         latestVersion: "5.1.6",
 
-   updates: [
+        updates: [
 
-    {
-        type: "New Features!",
-        date: "December 15, 2026",
-        title: "The litle but beautiful Update!",
-        description: "A new team-mate is join the Azarakhsh Book to Generate new images...logo...and videos. and a new tool is added to site to easly copy the Azarakhsh Books link. a new Logo is added for Azarakhsh Book. the Logo of the Azarakhsh Book is changed. a new button is added to go to the new AI producted by Azarakhsh studio.",
-        oldVersion: "5.0.1",
-        newVersion: "5.1.6"
+            {
+                type: "New Features!",
+                date: "December 15, 2026",
+                title: "The litle but beautiful Update!",
+                description: "A new team-mate is join the Azarakhsh Book to Generate new images...logo...and videos. and a new tool is added to site to easly copy the Azarakhsh Books link. a new Logo is added for Azarakhsh Book. the Logo of the Azarakhsh Book is changed. a new button is added to go to the new AI producted by Azarakhsh studio.",
+                oldVersion: "5.0.1",
+                newVersion: "5.1.6"
+            },
+
+            {
+                type: "New Feature",
+                date: "November 15, 2026",
+                title: "New Card",
+                description: "Added a new trailer for the Azarakhsh Book site..",
+                oldVersion: "4.0.1",
+                newVersion: "5.0.1"
+            },
+
+            {
+                type: "New Feature",
+                date: "November 13, 2026",
+                title: "New Reading Experience",
+                description: "a new AI is added to the Azarakhsh book named Azarakhsh Radar. the Azarakhsh Radar whil answer everything about the Azarakhsh Book.",
+                oldVersion: "3.0.1",
+                newVersion: "4.0.1"
+            },
+
+            {
+                type: "New Feature",
+                date: "September 14, 2026",
+                title: "New Site Experience",
+                description: "Added A Logo for the Azarakhsh Book site. the background of the site is changed. the writing font of the site is changed..",
+                oldVersion: "2.0.1",
+                newVersion: "3.0.1"
+            },
+
+            {
+                type: "New Feature",
+                date: "October 1, 2026",
+                title: "New Site Experience",
+                description: "A background is added to the Azarakhsh Book site. A new music is added to Azarakhsh Book site for reading the story. and a new season of the story is added to the site.",
+                oldVersion: "1.0.1",
+                newVersion: "2.0.1"
+            },
+
+            {
+                type: "New Feature",
+                date: "june 7, 2026",
+                title: "Site created!",
+                description: "the Azarakhsh Book site is created. the Azarakhsh Book site is added to github pages.",
+                oldVersion: "0.0.0",
+                newVersion: "1.0.1"
+            }
+
+        ]
     },
-
-    {
-        type: "New Feature",
-        date: "November 15, 2026",
-        title: "New Card",
-        description: "Added a new trailer for the Azarakhsh Book site..",
-        oldVersion: "4.0.1",
-        newVersion: "5.0.1"
-    }
-
-
-
-    {
-        type: "New Feature",
-        date: "November 13, 2026",
-
-        title: "New Reading Experience",
-
-        description:
-            "a new AI is added to the Azarakhsh book named Azarakhsh Radar. the Azarakhsh Radar whil answer everything about the Azarakhsh Book.",
-
-        oldVersion: "3.0.1",
-        newVersion: "4.0.1"
-    }
-
-
-
-    {
-        type: "New Feature",
-        date: "September 14, 2026",
-
-        title: "New Site Experience",
-
-        description:
-            "Added A Logo for the Azarakhsh Book site. the background of the site is changed. the writing font of the site is changed..",
-
-        oldVersion: "2.0.1",
-        newVersion: "3.0.1"
-    }
-
-
-
-   {
-        type: "New Feature",
-        date: "October 1, 2026",
-
-        title: "New Site Experience",
-
-        description:
-            "A background is added to the Azarakhsh Book site. A new music is added to Azarakhsh Book site for reading the story. and a new season of the story is added to the site.",
-
-        oldVersion: "1.0.1",
-        newVersion: "2.0.1"
-    }
-
-
-
-    {
-        type: "New Feature",
-        date: "june 7, 2026",
-
-        title: "Site created!",
-
-        description:
-            "the Azarakhsh Book site is created. the Azarakhsh Book site is added to github pages.",
-
-        oldVersion: "0.0.0",
-        newVersion: "1.0.1"
-    }
-
-]
-    },
-
 
     /* =========================================
        PRODUCT 2: AZARAKHSH RADAR
@@ -916,33 +618,23 @@ const products = [
 
     {
         id: "radar",
-
         name: "Azarakhsh Radar",
-
         subtitle: "INTELLIGENT EXPLORER",
-
         latestVersion: "2.0.1",
 
         updates: [
 
-           {
-        type: "New Feature",
-        date: "june 7, 2026",
+            {
+                type: "New Feature",
+                date: "june 7, 2026",
+                title: "Site created!and Upgraded!",
+                description: "The Azarakhsh Radar is created and added to Azarakhsh Book Site and the Github pages. The Azarakhsh Radar is now so smarter for Azarakhsh Book!.",
+                oldVersion: "0.0.0",
+                newVersion: "2.0.1"
+            }
 
-        title: "Site created!and Upgraded!",
-
-        description:
-            "The Azarakhsh Radar is created and added to Azarakhsh Book Site and the Github pages. The Azarakhsh Radar is now so smarter for Azarakhsh Book!.",
-
-        oldVersion: "0.0.0",
-        newVersion: "2.0.1"
-    }
-
-]
-
-            
+        ]
     },
-
 
     /* =========================================
        PRODUCT 3: GENERATIVE AI AF
@@ -950,18 +642,14 @@ const products = [
 
     {
         id: "af",
-
         name: "Generative AI AF",
-
         subtitle: "GENERATIVE ARTIFICIAL INTELLIGENCE",
-
         latestVersion: "1.0.0",
 
         updates: [
 
             /*
             ADD NEW AF UPDATES HERE.
-
             */
 
         ]
@@ -1002,7 +690,6 @@ function escapeHTML(value) {
 
 const productGrid = document.getElementById("productGrid");
 
-
 function renderProducts() {
 
     productGrid.innerHTML = "";
@@ -1010,9 +697,7 @@ function renderProducts() {
     products.forEach(product => {
 
         const card = document.createElement("section");
-
         card.className = "product-card";
-
 
         const updatesHTML = product.updates.length
 
@@ -1044,9 +729,7 @@ function renderProducts() {
                             v${escapeHTML(update.oldVersion)}
                         </span>
 
-                        <span class="version-arrow">
-                            ➜
-                        </span>
+                        <span class="version-arrow">➜</span>
 
                         <span class="version-new">
                             v${escapeHTML(update.newVersion)}
@@ -1061,17 +744,12 @@ function renderProducts() {
             : `
 
                 <div class="no-updates">
-
                     <span>✧</span>
-
                     No updates have been published yet.
-
                     Stay tuned!
-
                 </div>
 
             `;
-
 
         card.innerHTML = `
 
@@ -1086,42 +764,33 @@ function renderProducts() {
                 </div>
 
                 <div class="latest-version">
-
                     Current Version:
-
                     <strong>
                         v${escapeHTML(product.latestVersion)}
                     </strong>
-
                 </div>
 
                 <br>
 
                 <a
-                    href="#history-${product.id}"
+                    href="#history-${escapeHTML(product.id)}"
                     class="view-updates">
-
                     View Updates
-
                 </a>
 
             </div>
 
-
             <div
                 class="history"
-                id="history-${product.id}">
+                id="history-${escapeHTML(product.id)}">
 
                 <div class="history-title">
 
                     <h3>Update History</h3>
 
                     <span class="update-count">
-
                         ${product.updates.length}
-
                         ${product.updates.length === 1 ? "UPDATE" : "UPDATES"}
-
                     </span>
 
                 </div>
@@ -1131,7 +800,6 @@ function renderProducts() {
             </div>
 
         `;
-
 
         productGrid.appendChild(card);
 
@@ -1150,44 +818,33 @@ const fullscreenButton =
 const exitFullscreen =
     document.getElementById("exitFullscreen");
 
-
 async function enterFullscreen() {
 
     try {
 
         if (!document.fullscreenElement) {
-
             await document.documentElement.requestFullscreen();
-
         }
 
     } catch (error) {
-
         console.error("Fullscreen error:", error);
-
     }
 
 }
-
 
 async function leaveFullscreen() {
 
     try {
 
         if (document.fullscreenElement) {
-
             await document.exitFullscreen();
-
         }
 
     } catch (error) {
-
         console.error("Fullscreen exit error:", error);
-
     }
 
 }
-
 
 function updateFullscreenUI() {
 
@@ -1198,16 +855,8 @@ function updateFullscreenUI() {
 
 }
 
-
-fullscreenButton.addEventListener(
-    "click",
-    enterFullscreen
-);
-
-exitFullscreen.addEventListener(
-    "click",
-    leaveFullscreen
-);
+fullscreenButton.addEventListener("click", enterFullscreen);
+exitFullscreen.addEventListener("click", leaveFullscreen);
 
 document.addEventListener(
     "fullscreenchange",
@@ -1222,9 +871,6 @@ document.addEventListener(
 renderProducts();
 
 </script>
-
-
-
 
 </body>
 </html>
