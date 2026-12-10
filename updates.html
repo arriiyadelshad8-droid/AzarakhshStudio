@@ -1151,5 +1151,610 @@ renderProducts();
 
 </script>
 
+   
+<!-- ==========================================
+     AZARAKHSH STUDIO - COSMIC MUSIC PLAYER
+     COMPLETE MUSIC PLAYER MODULE
+========================================== -->
+
+<style>
+
+#azPlayer {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translateX(-50%);
+    z-index: 999999;
+
+    font-family: Arial, sans-serif;
+    direction: ltr;
+
+    transition:
+        left .8s ease,
+        top .8s ease,
+        transform .8s ease;
+}
+
+/* MUSIC NOTIFICATION CARD */
+
+#azNotice {
+    width: 378px;
+    max-width: calc(100vw - 32px);
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+
+    color: #fff;
+
+    background: linear-gradient(
+        120deg,
+        rgba(5,20,48,.97),
+        rgba(10,48,100,.94)
+    );
+
+    border: 1px solid rgba(73,164,255,.65);
+    border-radius: 17px;
+
+    box-shadow:
+        0 0 22px #087cff55,
+        inset 0 0 18px #167dff18;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity .8s,
+        transform .8s,
+        visibility .8s;
+}
+
+#azNotice.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#azNotice.hide {
+    opacity: 0;
+    transform: translateY(-15px) scale(.96);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* COVER */
+
+#azCover {
+    width: 72px;
+    height: 72px;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+    object-fit: cover;
+
+    background: #102e58;
+    border: 1px solid #55b4ff88;
+
+    box-shadow: 0 0 13px #168cff55;
+}
+
+/* SONG DETAILS */
+
+#azDetails {
+    flex: 1;
+    min-width: 0;
+}
+
+#azSong {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#azArtist {
+    font-size: 11px;
+    color: #a9d6ff;
+    margin-bottom: 7px;
+}
+
+#azPlaying {
+    font-size: 10px;
+    color: #66c5ff;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* EQUALIZER */
+
+.azEqualizer {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 13px;
+}
+
+.azEqualizer i {
+    display: block;
+
+    width: 2px;
+    height: 5px;
+
+    border-radius: 4px;
+    background: #56c5ff;
+
+    animation: azBars .65s infinite alternate;
+}
+
+.azEqualizer i:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.azEqualizer i:nth-child(3) {
+    animation-delay: .4s;
+}
+
+.azEqualizer i:nth-child(4) {
+    animation-delay: .1s;
+}
+
+@keyframes azBars {
+    to {
+        height: 13px;
+    }
+}
+
+/* PLAY / PAUSE / DISMISS */
+
+.azAction {
+    border: 0;
+    background: transparent;
+
+    color: #c7e5ff;
+    font-size: 20px;
+
+    cursor: pointer;
+    padding: 5px;
+
+    flex-shrink: 0;
+}
+
+.azAction:hover {
+    color: white;
+}
+
+/* DOCKED POSITION */
+
+#azPlayer.azFinalDocked {
+    top: 15px;
+    left: 15px;
+    right: auto;
+    bottom: auto;
+
+    transform: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 450px) {
+
+    #azNotice {
+        width: calc(100vw - 30px);
+        gap: 8px;
+        padding: 9px;
+    }
+
+    #azCover {
+        width: 59px;
+        height: 59px;
+    }
+
+    #azSong {
+        font-size: 12px;
+    }
+
+    .azAction {
+        font-size: 18px;
+        padding: 3px;
+    }
+
+}
+
+</style>
+
+
+<!-- PLAYER HTML -->
+
+<div id="azPlayer">
+
+    <div id="azNotice">
+
+        <img
+            id="azCover"
+            src="./music-cover .jpg"
+            alt="Cosmic Dreams Cover"
+        >
+
+        <div id="azDetails">
+
+            <div id="azSong">
+                Cosmic Dreams
+            </div>
+
+            <div id="azArtist">
+                Aria Delshad
+            </div>
+
+            <div id="azPlaying">
+
+                <span class="azEqualizer" id="azEq">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </span>
+
+                <span id="azStatusText">
+                    CLICK PLAY TO START
+                </span>
+
+            </div>
+
+        </div>
+
+        <button
+            class="azAction"
+            id="azToggle"
+            aria-label="Play music">
+            ▶
+        </button>
+
+        <button
+            class="azAction"
+            id="azDismiss"
+            aria-label="Move music player">
+            ×
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- AUDIO SOURCE -->
+
+<audio id="azAudio" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- MP3 METADATA READER -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.7/jsmediatags.min.js"></script>
+
+
+<!-- MUSIC PLAYER JAVASCRIPT -->
+
+<script>
+
+(() => {
+
+    const audio = document.getElementById("azAudio");
+
+    const player = document.getElementById("azPlayer");
+
+    const notice = document.getElementById("azNotice");
+
+    const cover = document.getElementById("azCover");
+
+    const toggle = document.getElementById("azToggle");
+
+    const dismiss = document.getElementById("azDismiss");
+
+    const statusText = document.getElementById("azStatusText");
+
+    const equalizer = document.getElementById("azEq");
+
+
+    if (
+        !audio ||
+        !player ||
+        !notice ||
+        !toggle ||
+        !dismiss
+    ) return;
+
+
+    let fadeInterval = null;
+
+    let docked = false;
+
+
+    /* =====================================
+       MP3 METADATA
+    ===================================== */
+
+    if (window.jsmediatags) {
+
+        window.jsmediatags.read("music.mp3", {
+
+            onSuccess: function(result) {
+
+                const picture = result.tags.picture;
+
+                if (picture) {
+
+                    const bytes = new Uint8Array(
+                        picture.data
+                    );
+
+                    const blob = new Blob(
+                        [bytes],
+                        { type: picture.format }
+                    );
+
+                    cover.src = URL.createObjectURL(blob);
+
+                }
+
+                if (result.tags.title) {
+
+                    document.getElementById(
+                        "azSong"
+                    ).textContent = result.tags.title;
+
+                }
+
+            },
+
+            onError: function(error) {
+
+                console.log(
+                    "Artwork metadata unavailable:",
+                    error
+                );
+
+            }
+
+        });
+
+    }
+
+
+    /* =====================================
+       PLAYBACK STATUS
+    ===================================== */
+
+    function updateButtons() {
+
+        const playing = !audio.paused;
+
+        toggle.textContent = playing ? "Ⅱ" : "▶";
+
+        toggle.setAttribute(
+            "aria-label",
+            playing ? "Pause music" : "Play music"
+        );
+
+        if (playing) {
+
+            statusText.textContent = "NOW PLAYING";
+
+            equalizer.style.display = "flex";
+
+        } else {
+
+            statusText.textContent = "CLICK PLAY TO START";
+
+            equalizer.style.display = "none";
+
+        }
+
+    }
+
+
+    /* =====================================
+       FADE IN
+    ===================================== */
+
+    function fadeIn() {
+
+        clearInterval(fadeInterval);
+
+        audio.volume = 0;
+
+        const promise = audio.play();
+
+        if (promise) {
+
+            promise.then(() => {
+
+                let volume = 0;
+
+                fadeInterval = setInterval(() => {
+
+                    volume = Math.min(
+                        volume + 0.02,
+                        0.35
+                    );
+
+                    audio.volume = volume;
+
+                    if (volume >= 0.35) {
+
+                        clearInterval(fadeInterval);
+
+                    }
+
+                }, 120);
+
+                updateButtons();
+
+            }).catch(error => {
+
+                console.log(
+                    "Playback requires user interaction:",
+                    error
+                );
+
+                updateButtons();
+
+            });
+
+        }
+
+    }
+
+
+    /* =====================================
+       PAUSE MUSIC
+    ===================================== */
+
+    function pauseMusic() {
+
+        clearInterval(fadeInterval);
+
+        audio.pause();
+
+        updateButtons();
+
+    }
+
+
+    /* =====================================
+       PLAY / PAUSE
+    ===================================== */
+
+    function toggleMusic() {
+
+        if (audio.paused) {
+
+            fadeIn();
+
+        } else {
+
+            pauseMusic();
+
+        }
+
+    }
+
+
+    toggle.addEventListener(
+        "click",
+        toggleMusic
+    );
+
+
+    /* =====================================
+       DOCK MUSIC CARD
+    ===================================== */
+
+    function dockCard() {
+
+        if (docked) return;
+
+        docked = true;
+
+        player.classList.add("azFinalDocked");
+
+        notice.classList.remove("hide");
+
+        notice.classList.add("show");
+
+        notice.style.display = "flex";
+
+        notice.style.visibility = "visible";
+
+        notice.style.opacity = "1";
+
+    }
+
+
+    /* X BUTTON: MOVE TO TOP LEFT */
+
+    dismiss.addEventListener("click", dockCard);
+
+
+    /* AUTOMATIC DOCK AFTER 10 SECONDS */
+
+    setTimeout(dockCard, 10000);
+
+
+    /* =====================================
+       SCROLL FADE
+    ===================================== */
+
+    window.addEventListener("scroll", () => {
+
+        if (!docked) return;
+
+        const scrollY = window.scrollY;
+
+        const opacity = Math.max(
+            0,
+            1 - scrollY / 250
+        );
+
+        notice.style.opacity = String(opacity);
+
+    }, { passive: true });
+
+
+    /* =====================================
+       INITIALIZE
+    ===================================== */
+
+    requestAnimationFrame(() => {
+
+        notice.classList.add("show");
+
+    });
+
+
+    updateButtons();
+
+
+    /* AUTOPLAY ATTEMPT */
+
+    fadeIn();
+
+
+    audio.addEventListener(
+        "play",
+        updateButtons
+    );
+
+    audio.addEventListener(
+        "pause",
+        updateButtons
+    );
+
+    audio.addEventListener(
+        "ended",
+        updateButtons
+    );
+
+})();
+
+</script>
+
+<!-- END AZARAKHSH STUDIO MUSIC PLAYER -->
+
+
 </body>
 </html>
