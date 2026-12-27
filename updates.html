@@ -167,7 +167,7 @@ button,a { font-family:inherit; }
 
 .product-grid {
     display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-columns:repeat(5,minmax(0,1fr));
     gap:25px;
     align-items:start;
 }
@@ -260,6 +260,7 @@ button,a { font-family:inherit; }
     background:linear-gradient(135deg,rgba(16,29,48,.96),rgba(13,24,42,.96));
     box-shadow:0 0 15px rgba(75,174,255,.10),inset 0 0 10px rgba(120,200,255,.035);
     transition:all .25s ease;
+    cursor:pointer;
 }
 
 .view-updates:hover {
@@ -267,6 +268,82 @@ button,a { font-family:inherit; }
     border-color:rgba(129,218,255,.8);
     box-shadow:0 0 20px rgba(73,176,255,.25),inset 0 0 12px rgba(120,200,255,.08);
     transform:translateY(-2px);
+}
+
+/* EXPAND AND COLLAPSE */
+
+.product-toggle {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    width:100%;
+    padding:0;
+    margin:0;
+    border:0;
+    background:none;
+    text-align:left;
+    cursor:pointer;
+}
+
+.toggle-arrow {
+    width:27px;
+    height:27px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(119,204,255,.3);
+    border-radius:9px;
+    color:var(--cyan);
+    background:rgba(49,124,186,.13);
+    box-shadow:0 0 10px rgba(75,174,255,.12);
+    transition:transform .35s ease,background .25s ease;
+}
+
+.toggle-arrow svg {
+    width:15px;
+    height:15px;
+    stroke:currentColor;
+    fill:none;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.product-toggle:hover .toggle-arrow {
+    background:rgba(49,124,186,.3);
+}
+
+.product-card.is-open .toggle-arrow {
+    transform:rotate(180deg);
+}
+
+.product-toggle:focus-visible,
+.view-updates:focus-visible {
+    outline:2px solid var(--cyan);
+    outline-offset:5px;
+}
+
+.history-wrapper {
+    display:grid;
+    grid-template-rows:0fr;
+    opacity:0;
+    visibility:hidden;
+    transition:
+        grid-template-rows .4s ease,
+        opacity .3s ease,
+        visibility .4s;
+}
+
+.product-card.is-open .history-wrapper {
+    grid-template-rows:1fr;
+    opacity:1;
+    visibility:visible;
+}
+
+.history-inner {
+    min-height:0;
+    overflow:hidden;
 }
 
 /* UPDATE HISTORY */
@@ -321,6 +398,7 @@ button,a { font-family:inherit; }
     display:flex;
     justify-content:space-between;
     align-items:center;
+    flex-wrap:wrap;
     gap:8px;
     margin-bottom:13px;
 }
@@ -452,6 +530,12 @@ body.is-fullscreen .fullscreen-button {
 
 /* RESPONSIVE */
 
+@media(max-width:1300px) {
+    .product-grid {
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+}
+
 @media(max-width:1000px) {
     .product-grid {
         grid-template-columns:repeat(2,minmax(0,1fr));
@@ -487,6 +571,18 @@ body.is-fullscreen .fullscreen-button {
         height:57px;
         right:15px;
         bottom:15px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    .history-wrapper,
+    .toggle-arrow,
+    .product-card {
+        transition:none;
+    }
+    .product-name::after {
+        animation:none;
     }
 }
 </style>
@@ -537,6 +633,10 @@ body.is-fullscreen .fullscreen-button {
 All updates are written here by the developer.
 Visitors cannot add, edit or delete updates.
 No localStorage or browser database is used.
+
+Updates are automatically sorted by date.
+For updates with identical dates, the original
+database order is preserved.
 
 Newest updates should be placed FIRST.
 */
@@ -648,7 +748,7 @@ const products = [
 
 
     /* =========================================
-       PRODUCT 3: AZARAKHSH University
+       PRODUCT 3: AZARAKHSH UNIVERSITY
     ========================================= */
 
     {
@@ -694,6 +794,44 @@ const products = [
             }
 
         ]
+    },
+
+
+    /* =========================================
+       PRODUCT 5: AZARAKHSH INFINITY
+    ========================================= */
+
+    {
+        id: "infinity",
+        name: "Azarakhsh Infinity",
+        subtitle: "INTERACTIVE SANDBOX GAME",
+        latestVersion: "1.1.0",
+
+        updates: [
+
+            {
+                type: "Major Update",
+                date: "December 28, 2026",
+                title: "Infinity Just Got More Powerful!",
+
+                description: "Azarakhsh Infinity has received its first major upgrade, bringing a more immersive and detailed cosmic experience.\n\nAll four interaction modes have been improved: Gravity, Repulsion, Black Hole and Galaxy.\n\nThe particle system now supports up to 3,000 particles, enhanced glowing trails, a detailed starfield, a four-arm spiral galaxy and a luminous black hole ring.\n\nNew features include five color themes, adjustable interaction strength, a live FPS counter, pause and resume controls, and improved support for mobile and tablet devices.\n\nThe developer credit, Coded by Aria Delshad, has also been added to the interface.",
+
+                oldVersion: "1.0.0",
+                newVersion: "1.1.0"
+            },
+
+            {
+                type: "Initial Release",
+                date: "December 28, 2026",
+                title: "Azarakhsh Infinity Is Born!",
+
+                description: "Introducing Azarakhsh Infinity, the fifth product and first interactive sandbox game from Azarakhsh Studio.\n\nExplore a beautiful digital universe filled with glowing particles that respond to your touch and mouse movements.\n\nThe initial release introduces four cosmic interaction modes, customizable particle colors, speed and quantity controls, fullscreen support and an immersive space-inspired interface.\n\nAzarakhsh Infinity is designed as a creative experience without missions, scores or limits on exploration.\n\nTouch the Infinite.",
+
+                oldVersion: "0.0.0",
+                newVersion: "1.0.0"
+            }
+
+        ]
     }
 
 ];
@@ -726,10 +864,84 @@ function escapeHTML(value) {
 
 
 /* =========================================
+   UPDATE SORTING
+========================================= */
+
+function sortUpdates(updates) {
+
+    return updates
+        .map((update, index) => ({
+            update,
+            index
+        }))
+        .sort((a, b) => {
+
+            const dateA = Date.parse(a.update.date);
+            const dateB = Date.parse(b.update.date);
+
+            const timeA = Number.isFinite(dateA)
+                ? dateA : -Infinity;
+
+            const timeB = Number.isFinite(dateB)
+                ? dateB : -Infinity;
+
+            if (timeA === timeB) {
+                return a.index - b.index;
+            }
+
+            return timeB - timeA;
+
+        })
+        .map(item => item.update);
+
+}
+
+
+/* =========================================
+   EXPAND AND COLLAPSE PRODUCTS
+========================================= */
+
+function toggleProduct(card) {
+
+    const isOpen = card.classList.toggle("is-open");
+
+    const toggleButton =
+        card.querySelector(".product-toggle");
+
+    const viewButton =
+        card.querySelector(".view-updates");
+
+    const historyWrapper =
+        card.querySelector(".history-wrapper");
+
+    toggleButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    viewButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    historyWrapper.setAttribute(
+        "aria-hidden",
+        String(!isOpen)
+    );
+
+    viewButton.textContent = isOpen
+        ? "Hide Updates"
+        : "View Updates";
+
+}
+
+
+/* =========================================
    UPDATE CARD GENERATOR
 ========================================= */
 
-const productGrid = document.getElementById("productGrid");
+const productGrid =
+    document.getElementById("productGrid");
 
 function renderProducts() {
 
@@ -738,11 +950,18 @@ function renderProducts() {
     products.forEach(product => {
 
         const card = document.createElement("section");
+
         card.className = "product-card";
 
-        const updatesHTML = product.updates.length
+        const sortedUpdates =
+            sortUpdates(product.updates);
 
-            ? product.updates.map(update => `
+        const historyID =
+            `history-${product.id}`;
+
+        const updatesHTML = sortedUpdates.length
+
+            ? sortedUpdates.map(update => `
 
                 <article class="update-item">
 
@@ -796,8 +1015,28 @@ function renderProducts() {
 
             <div class="product-header">
 
-                <h2 class="product-name">
-                    ${escapeHTML(product.name)}
+                <h2 style="margin:0">
+
+                    <button
+                        type="button"
+                        class="product-toggle"
+                        aria-expanded="false"
+                        aria-controls="${escapeHTML(historyID)}">
+
+                        <span class="product-name">
+                            ${escapeHTML(product.name)}
+                        </span>
+
+                        <span class="toggle-arrow" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24">
+                                <path d="M6 9l6 6 6-6"/>
+                            </svg>
+
+                        </span>
+
+                    </button>
+
                 </h2>
 
                 <div class="product-subtitle">
@@ -813,34 +1052,61 @@ function renderProducts() {
 
                 <br>
 
-                <a
-                    href="#history-${escapeHTML(product.id)}"
-                    class="view-updates">
+                <button
+                    type="button"
+                    class="view-updates"
+                    aria-expanded="false"
+                    aria-controls="${escapeHTML(historyID)}">
                     View Updates
-                </a>
+                </button>
 
             </div>
 
             <div
-                class="history"
-                id="history-${escapeHTML(product.id)}">
+                class="history-wrapper"
+                id="${escapeHTML(historyID)}"
+                aria-hidden="true">
 
-                <div class="history-title">
+                <div class="history-inner">
 
-                    <h3>Update History</h3>
+                    <div class="history">
 
-                    <span class="update-count">
-                        ${product.updates.length}
-                        ${product.updates.length === 1 ? "UPDATE" : "UPDATES"}
-                    </span>
+                        <div class="history-title">
+
+                            <h3>Update History</h3>
+
+                            <span class="update-count">
+                                ${sortedUpdates.length}
+                                ${sortedUpdates.length === 1 ? "UPDATE" : "UPDATES"}
+                            </span>
+
+                        </div>
+
+                        ${updatesHTML}
+
+                    </div>
 
                 </div>
-
-                ${updatesHTML}
 
             </div>
 
         `;
+
+        const toggleButton =
+            card.querySelector(".product-toggle");
+
+        const viewButton =
+            card.querySelector(".view-updates");
+
+        toggleButton.addEventListener(
+            "click",
+            () => toggleProduct(card)
+        );
+
+        viewButton.addEventListener(
+            "click",
+            () => toggleProduct(card)
+        );
 
         productGrid.appendChild(card);
 
