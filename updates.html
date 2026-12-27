@@ -167,7 +167,7 @@ button,a { font-family:inherit; }
 
 .product-grid {
     display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-columns:repeat(4,minmax(0,1fr));
     gap:25px;
     align-items:start;
 }
@@ -647,12 +647,12 @@ const products = [
     },
 
 
-/* =========================================
-       PRODUCT 3: AZARAKHSH University 
+    /* =========================================
+       PRODUCT 3: AZARAKHSH University
     ========================================= */
 
     {
-        id: "radar",
+        id: "university",
         name: "Azarakhsh University",
         subtitle: "Solar.system EXPLORER",
         latestVersion: "1.0.0",
@@ -666,8 +666,11 @@ const products = [
                 description: "The AzarakhshUniversety is created for watching live time Solar.system for real!",
                 oldVersion: "0.0.0",
                 newVersion: "1.0.0"
-            },
-    
+            }
+
+        ]
+    },
+
 
     /* =========================================
        PRODUCT 4: GENERATIVE AI AF
@@ -680,16 +683,18 @@ const products = [
         latestVersion: "1.0.0",
 
         updates: [
+
             {
-            type: "New Feature",
-            date: "December 2, 2026",
-            title: "Your Update Title",
-            description: "A Generative AI  that is named A.F added to Azarakhsh that is can make codes,images and it can chat whit you in any subjects.and the A.F intelligence is powered by puter.com.",
-            oldVersion: "0.0.0",
-            newVersion: "1.0.0"
-        }
-    ]
-}
+                type: "New Feature",
+                date: "December 2, 2026",
+                title: "Your Update Title",
+                description: "A Generative AI  that is named A.F added to Azarakhsh that is can make codes,images and it can chat whit you in any subjects.and the A.F intelligence is powered by puter.com.",
+                oldVersion: "0.0.0",
+                newVersion: "1.0.0"
+            }
+
+        ]
+    }
 
 ];
 
